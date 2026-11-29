@@ -7,7 +7,15 @@
 
 ---
 
-## ▶ 0.10.2 · 2026-11-27 · website only
+## ▶ 0.10.3 · 2026-11-29 · website only
+
+- ➕ **Added:** Google can read every page: each page arrives as real HTML with its own title, description and canonical link, plus `sitemap.xml` for Google Search Console (https://xpact.bsharp.se/sitemap.xml).
+- 🔁 **Changed:** dark theme is the default; page addresses end with `/`; the server sends each page its own HTML instead of the home page. The live site uses image `website-2026-11-29-1` (before: `website-2026-11-27-1`).
+- ➖ **Removed:** the version in the browser tab (the tab now shows each page's own title; the version stays in the page source and footer).
+- ✅ **Checked:** see the release notes of `website-2026-11-29-1` (local run of the release zip, backend tests with the real DLL, SEO checks).
+- ↩ **Undo:** revert the merge commit on `main`, or run Jenkins with `IMAGE_TAG_OVERRIDE=website-2026-11-27-1`.
+
+## 0.10.2 · 2026-11-27 · website only
 
 - ➕ **Added:** the page says which version it is: `<meta name="xpact-version">` and `<meta name="xpact-build">` in the page source, "XPact XML Parser version 0.10.2" in the browser tab, "Version 0.10.2" in the footer. The number comes from the `VERSION` file at build time, so it cannot go stale. After each deploy, Jenkins prints the live version and fails if it does not match `VERSION`.
 - 🔁 **Changed:** the live site uses image `website-2026-11-27-1` (before: `website-2026-11-26-1`). Jenkins reads the image name from `ci/website-image.txt` during the run, so the first run after a merge deploys the new image (build #8 had deployed the old default). The parameter is now `IMAGE_TAG_OVERRIDE` (empty = use the file).
