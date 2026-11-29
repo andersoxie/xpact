@@ -12,6 +12,7 @@ The versions up to 0.9.0 were assigned **afterwards** (2026-11-10) to commits th
 | Version | Date | Commit | In one line |
 |---|---|---|---|
 | [Unreleased](#unreleased-on-incremental-test-after-0100) | - | `incremental-test` | (nothing yet)  |
+| [0.10.3](#0103--2026-11-29) | 2026-11-29 | `v0.10.3` | Website SEO: every page prerendered with its own title, description, canonical and JSON-LD; `sitemap.xml`; dark default theme (image `website-2026-11-29-1`) |
 | [0.10.2](#0102--2026-11-27) | 2026-11-27 | `v0.10.2` | Website: the page shows its version (page source, tab, footer); Jenkins reads the image from `ci/website-image.txt` and checks the live version (image `website-2026-11-27-1`) |
 | [0.10.1](#0101--2026-11-26) | 2026-11-26 | `v0.10.1` | Website: Google Search Console verification meta tag (image `website-2026-11-26-1`) |
 | [0.10.0](#0100--2026-11-19) | 2026-11-19 | `v0.10.0` | **Milestone:** thread-safe DLL, Gobo DLL, 1.07× faster parser, SonarQube 0 issues, Gobo XML comparison, one live status page |
@@ -28,6 +29,16 @@ The versions up to 0.9.0 were assigned **afterwards** (2026-11-10) to commits th
 ## Unreleased (on `incremental-test` after 0.10.0)
 
 Nothing yet.
+
+## 0.10.3 – 2026-11-29
+
+**Website only**, on `main` (git tag `v0.10.3` on the merge commit). Details: [website/docs/seo.md](website/docs/seo.md), issue #468, PR #469.
+
+- **Added:** every page is prerendered at build time (`website/frontend/scripts/prerender.mjs`, `src/entry-server.tsx`) with its own title, description, canonical, Open Graph and JSON-LD (`src/seo/meta.ts`); `sitemap.xml` (built), `Sitemap:` in `robots.txt`, `llms.txt`; `noindex` on the not-found page; `scripts/seo-check.ps1`, `scripts/seo-audit.sh`.
+- **Changed:** dark theme is the default (a saved choice still wins); page URLs end with `/` (`/docs/`); H1s and a short content block aimed at the target searches; static inline styles are CSS classes and the theme script is a file (the server CSP blocks both inline in HTML).
+- **Changed:** `Xpact.Api` maps one fallback per prerendered page folder (`docs/{*path:nonfile}` → `docs/index.html`): routing runs before `UseDefaultFiles`, so `/docs/` got the home page. Test `SiteFallbackTests`.
+- **Changed:** Jenkins deploys `website-2026-11-29-1` (`ci/website-image.txt`); the workflow builds it. The release is built with `publish.ps1` from this commit; the DLLs are copied unchanged from `website-2026-11-27-1` (xpact.dll adae03d2…, xpact_assertions.dll 75f43a5b…).
+- **Undo:** `git revert -m 1 <merge commit of v0.10.3>` on `main`, or run the Jenkins job with `IMAGE_TAG_OVERRIDE=website-2026-11-27-1`.
 
 ## 0.10.2 – 2026-11-27
 

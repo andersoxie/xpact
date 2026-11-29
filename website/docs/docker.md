@@ -17,6 +17,9 @@ Open `http://<server>/`. ⚠️ **`AllowedHosts` is required** when the site is 
 | Tag | Content |
 |---|---|
 | `latest` | the newest website build |
+| `website-2026-11-29-1` | `main` @ 0.10.3: website SEO (prerendered pages, per-page meta, sitemap.xml, llms.txt), dark default theme, one fallback per page folder (#468, #469); same DLLs |
+| `website-2026-11-27-1` | `main` @ 0.10.2: the page shows its version; same DLLs |
+| `website-2026-11-26-1` | Google Search Console meta tag; same DLLs |
 | `website-2026-11-14-3` | `incremental-test` after #383 + worker callback hardening (second-opinion review of the "unsafe" hotspots); same DLLs |
 | `website-2026-11-14-2` | `incremental-test` @ `e0c3eab`: SonarQube clean-up of the backend (#371), client address in the log, coverage settings (#370); same DLLs |
 | `website-2026-11-14-1` | `incremental-test` @ `9e3cb7a`: security fixes #357–#360 (upload flood, slow clients, DLL search path) |
