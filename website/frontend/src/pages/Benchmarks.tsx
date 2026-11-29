@@ -26,7 +26,7 @@ export function Benchmarks() {
   return (
     <>
       <div className="page-head">
-        <h1>Benchmarks and conformance</h1>
+        <h1>XML parser benchmarks and W3C conformance</h1>
         <p>
           The evidence behind the parser: how it scores on the official W3C test suite, how it compares with Expat, and
           how fast it is. The numbers come straight from the reports in the repository; each section links to its source.

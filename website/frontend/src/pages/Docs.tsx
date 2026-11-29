@@ -32,7 +32,7 @@ export function Docs() {
   return (
     <>
       <div className="page-head">
-        <h1>Documentation</h1>
+        <h1>XPact documentation: XML parsing library for C and C#</h1>
         <p>
           How to build XPact and use it from your own program. The full C header is{" "}
           <a href={LINKS.header}>include/xpact.h</a>; the design is described in the repository's{" "}

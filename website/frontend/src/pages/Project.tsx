@@ -23,7 +23,7 @@ export function Project() {
   return (
     <>
       <div className="page-head">
-        <h1>Project</h1>
+        <h1>The XPact XML parser project</h1>
         <p>
           XPact is developed in the open. The source, the test reports and every bug report are on GitHub, and the
           website itself lives in the same repository, in <code>website/</code>.

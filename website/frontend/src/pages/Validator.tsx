@@ -70,7 +70,7 @@ export function Validator() {
   return (
     <>
       <div className="page-head">
-        <h1>XML validator</h1>
+        <h1>Online XML validator</h1>
         <p>
           Paste a document or upload a file. XPact parses it on the server through its Expat-compatible C API and
           tells you whether it is <strong>well-formed</strong>. If not, it shows the error, with its line and column.
