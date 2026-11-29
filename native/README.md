@@ -1,5 +1,7 @@
 # xpact Native Export Layer
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This directory contains the native `include/xpact.h` export layer.
 
 The C export layer is intentionally a bridge. It exports the libexpat-shaped

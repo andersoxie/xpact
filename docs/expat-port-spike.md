@@ -1,5 +1,7 @@
 # Expat-Port Spike
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This is the parallel experiment requested for incremental parsing. It is
 isolated from production code and does not replace `XP_NATIVE_PARSER`.
 

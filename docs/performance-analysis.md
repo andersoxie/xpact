@@ -1,5 +1,7 @@
 # Performance Analysis
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 For the current local compiler comparison, see the
 [13 November 2026 WSL measurements](wsl-benchmarks.md). They compare Gobo
 `26.11.12+ca6541c` with EiffelStudio 25.02 using the same parser and workload,

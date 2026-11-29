@@ -1,5 +1,7 @@
 # Jenkins email notifications
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The main `ci/Jenkinsfile.all-tests` and `ci/Jenkinsfile.windows-phase1` pipelines
 provide an `EMAIL_RECIPIENTS` string parameter.
 After Jenkins first loads the updated Jenkinsfile, open the xpact job's

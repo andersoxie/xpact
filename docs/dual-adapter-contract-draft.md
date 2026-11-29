@@ -1,5 +1,7 @@
 # Shared adapter contract: DRAFT
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **Status: draft for review (step 3 of the dual-implementation plan).** Written
 > by the student on 26 October 2026 from what the existing lanes already do
 > ([catalog](dual-catalog-lane.md), [W3C](dual-w3c-lane.md),

@@ -1,5 +1,7 @@
 # Platform Build Preparation
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The same Eiffel parser core runs in the Windows builds and Linux/WSL benchmarks.
 The native release package targets Windows x64; Eiffel .NET integration and an
 Eiffel-backed Linux shared-library package remain future work.

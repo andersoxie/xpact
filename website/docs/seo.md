@@ -1,5 +1,7 @@
 # SEO: how Google finds and reads the XPact website
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 [← website docs](README.md)
 
 > **What:** the changes to `website/frontend/` that let Google find, read and rank XPact for searches such as "XML parser", "online XML validator", "XML parsing library C#" and "Expat alternative".

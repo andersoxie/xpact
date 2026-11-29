@@ -1,5 +1,7 @@
 # Hosting the website on a Jenkins server
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 [← Docker documentation](../../docs/docker.md) · [Dockerfile](../../Dockerfile)
 
 A step-by-step guide for running the ready image `ghcr.io/andersoxie/xpact-website` on your own server, deployed by a Jenkins pipeline.

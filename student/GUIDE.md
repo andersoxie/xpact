@@ -1,5 +1,7 @@
 # The whole project in plain words
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **Workflow updated 2026-11-11:** the work branch is `incremental-test` (not `student-Mass`), pull
 > requests merge with a merge commit (never squash), `main` is never touched. Sections 6-7 still
 > show week 4: the current state is in [CONTINUE-HERE.md](CONTINUE-HERE.md).

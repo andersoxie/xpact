@@ -1,5 +1,7 @@
 # Four-way parser comparison tools
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **What:** one command that builds and runs every test suite on xpact, xpact compiled by Gobo, libexpat and xpact-core, and writes one report folder.
 **Where:** this folder; results go to `reports\four-way-<date>\`. Last report: [reports/four-way-2026-11-23/REPORT.md](../../reports/four-way-2026-11-23/REPORT.md) · suite list for reviewers: [TEST-SUITES.md](../../reports/four-way-2026-11-23/TEST-SUITES.md).
 

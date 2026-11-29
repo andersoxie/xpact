@@ -1,5 +1,7 @@
 # Dual-implementation coverage inventory
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This step-2 snapshot inventories tests and workloads before the shared
 adapters were introduced. Every shared behavior case must eventually produce a result for both
 `xpact` and the pinned `xpact-core`. The detailed tables preserve current case

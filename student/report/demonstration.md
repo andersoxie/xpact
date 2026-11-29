@@ -1,5 +1,7 @@
 # Demonstration plan (about 20 minutes)
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > ✏️ **DRAFT** written by the AI assistant on 2026-11-16. Change the order, the timing and the words to your own before the demonstration.
 > Run everything from the repository root in Windows PowerShell, on the commit named in the [short report](ActualReportShorter.md).
 > Full command list: [ActualReport.md, Appendix A](ActualReport.md#appendix-a--demonstration-commands).

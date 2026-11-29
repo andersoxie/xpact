@@ -1,5 +1,7 @@
 # Incremental resume in the native parser
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **In short:** when a document arrives in several `XML_Parse` calls, the native
 > parser now continues from where the previous call stopped. It no longer parses
 > the whole buffer again on every call. Callbacks, positions and errors stay the same

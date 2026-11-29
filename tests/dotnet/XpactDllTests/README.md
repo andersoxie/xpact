@@ -1,5 +1,7 @@
 # XpactDllTests
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Tests the xpact DLL the way a C program uses it: through the Expat C API
 (`XML_ParserCreate`, `XML_Parse`, the handler setters, `XML_GetErrorCode`).
 Written in C# so cases are easy to add; the calls go straight into the DLL

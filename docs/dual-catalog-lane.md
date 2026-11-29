@@ -1,5 +1,7 @@
 # First dual-implementation lane
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This lane runs the existing **catalog-100-items** workload with our parser and
 the pinned Finnian Xpact-core implementation. It targets the configuration
 previously labelled **xpact Eiffel finalized, assertions discarded**:

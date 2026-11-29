@@ -1,5 +1,7 @@
 # Dual W3C lane
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This lane runs the same W3C XML catalog with our parser and the pinned Finnian
 Xpact-core implementation. It extends the [dual catalog lane](dual-catalog-lane.md)
 with functional acceptance/rejection checks in the same **Windows x64, Eiffel

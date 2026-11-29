@@ -1,5 +1,7 @@
 # XPact website
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 A website where anyone can **upload or paste an XML document and see what XPact does with it**: accepted or rejected, the error with its line and column, and the parser events. It also explains the parser, shows the W3C conformance and benchmark results, and links to the project.
 
 > 🟢 **Status (2026-11-23):** new **Comparison** page (four-way parser report + test-suite list, same look as the styled report preview); `scripts\test.ps1` passes (56 / 56 backend tests + frontend build); checked through the real API with its strict CSP.

@@ -1,5 +1,7 @@
 # XPact code-review TODO
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This file records the implementation, testing, and performance work identified
 during the July 2026 review. Items are ordered by risk and expected impact.
 Correctness and trustworthy test results should be established before benchmark

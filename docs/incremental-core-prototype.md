@@ -1,5 +1,7 @@
 # Incremental Core Prototype
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 `XP_INCREMENTAL_PARSE_SESSION` is the first isolated prototype for the true
 incremental parser core. It is not wired into `XP_NATIVE_PARSER` yet.
 

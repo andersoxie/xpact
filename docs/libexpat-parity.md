@@ -1,5 +1,7 @@
 # libexpat Parity Status
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Windows Phase 1 no longer uses a suite-wide expected failure for the upstream
 libexpat adapter. The broad `*/*` row has been replaced by:
 

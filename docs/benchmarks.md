@@ -1,3 +1,5 @@
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 ﻿# Benchmarks
 
 The benchmark runner also executes [W3C XML conformance tests](w3c-xml-conformance.md)
