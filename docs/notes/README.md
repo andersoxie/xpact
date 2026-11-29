@@ -1,5 +1,7 @@
 # Speed work: session notes
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Working notes from the 2026-11-03/04 sessions that made XPact faster. Each fix has its own issue,
 PR and report; the notes record the order of the work, the traps, and how to repeat the checks.
 

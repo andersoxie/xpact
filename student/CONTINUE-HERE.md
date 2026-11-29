@@ -1,5 +1,7 @@
 # Continue here
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **The only live status page.** State on **2026-11-19** (week 10) · **Version 0.10.0** (milestone, [CHANGELOG](../CHANGELOG.md#0100--2026-11-19)). Hand-in: **27 November 2026**.
 > - **Map of everything** (planning, history, testing, technical docs, decisions): [PROJECT-KNOWLEDGE.md](../docs/PROJECT-KNOWLEDGE.md) · numbers: [overview](../docs/Comprehensive-Overview-Summary-of-the-Project.md) · [decision log](../docs/decision-log.md)
 > - **Current state** = this file. Update it in the same PR as the change it describes.

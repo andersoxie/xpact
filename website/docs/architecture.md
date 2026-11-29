@@ -1,5 +1,7 @@
 # Architecture
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 [← website README](../README.md)
 
 The website follows the five components of [guide.txt](../guide.txt). The rule from the guide is kept throughout: **XPact stays independent**. The website is one client of the parser, and nothing in the parser depends on it.

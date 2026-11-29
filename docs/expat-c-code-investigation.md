@@ -1,5 +1,7 @@
 # Expat C-Code Investigation
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This note records what is useful in the original Expat C implementation for
 future xpact work. It is an architecture investigation, not a decision to move
 XML semantics out of Eiffel.

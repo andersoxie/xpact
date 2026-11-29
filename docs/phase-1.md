@@ -1,5 +1,7 @@
 # xpact Phase 1
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Phase 1 is the credible-release track described in the Eiffel.org article. Its
 release goals are:
 

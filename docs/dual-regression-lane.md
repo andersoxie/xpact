@@ -1,5 +1,7 @@
 # Dual regression lane
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This lane runs small functional regressions with our parser and the pinned
 Finnian Xpact-core implementation, **whole and chunked, with event traces**. It
 is the step 4 checkpoint of the dual-implementation plan: elements, attributes,

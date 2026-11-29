@@ -1,5 +1,7 @@
 # Report and handover
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **Last updated:** 2026-11-10 (weeks 1–8) · the final report is [`ActualReport.md`](ActualReport.md)
 
 **Inventory reviewed 13 November 2026:** the reports below are present and

@@ -2,6 +2,8 @@
 
 # 📬 xpact project
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **XML parsing, by contract.** · An open, tested XML parser written in Eiffel · November 2026
 
 ![W3C](https://img.shields.io/badge/W3C_conformance-1974%2F1974-1a7f37?style=for-the-badge)

@@ -1,5 +1,7 @@
 # XPact versions: the easy list
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **What:** every XPact version in short, plain words: what was **added**, **changed** or **removed**.
 **Where:** `VERSION-HISTORY.md` on `main`. Full detail per version: [CHANGELOG.md](CHANGELOG.md). The version now: [VERSION](VERSION).
 

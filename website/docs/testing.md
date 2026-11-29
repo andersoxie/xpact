@@ -1,5 +1,7 @@
 # Test record
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 [← website README](../README.md)
 
 The baseline of the website, in the CLAUDE.md test-report format. Add a new section for each run; never overwrite an old one.

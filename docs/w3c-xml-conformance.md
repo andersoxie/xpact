@@ -1,5 +1,7 @@
 # W3C XML conformance benchmarks
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 For the same cases against both our implementation and pinned Finnian Xpact-core,
 use the [focused dual W3C lane](dual-w3c-lane.md). It runs the full applicable
 catalog with finalized assertions discarded and retains unsuppressed outcomes

@@ -1,5 +1,7 @@
 # Dual implementations in Jenkins and plots
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Both main Jenkins pipelines now include **Dual Implementation Benchmarks** when
 `RUN_BENCHMARKS` is enabled (the default):
 

@@ -1,5 +1,7 @@
 # Setup guide: build xpact and run the assertions-enabled tests on Windows
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **Historical setup record, reviewed 13 November 2026.** Tool versions, paths and
 expected failures below describe the student's October machine and revisions.
 They are retained for reproduction, not as current Jenkins inventory or current

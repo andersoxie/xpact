@@ -1,5 +1,7 @@
 # Drop-In Replacement Verification
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This document defines how to verify xpact as a libexpat replacement. It is
 honest about the current state: xpact is not yet a 100% drop-in replacement,
 but the pipeline below makes that claim measurable.

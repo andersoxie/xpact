@@ -1,5 +1,7 @@
 # 🚀 XPact – Strategic Action Plan
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **What XPact should become after internship part 1, and how to get there.**
 > Six strategic areas, a five-phase roadmap and six concrete deliverables.
 > Related: [Comprehensive Overview Summary](Comprehensive-Overview-Summary-of-the-Project.md) (where XPact stands today) · [Project knowledge map](PROJECT-KNOWLEDGE.md) · [Decision log](decision-log.md)

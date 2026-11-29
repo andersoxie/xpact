@@ -1,5 +1,7 @@
 # Boogie checks of parser loops
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Issue [#252](https://github.com/andersoxie/xpact/issues/252) · Report: [reports/issue-0252](../../reports/issue-0252/report.md) · Code modelled: `src/xp_native_parser.e` @ `f067a9d` (unchanged up to `5519ea2`)
 
 ## In short

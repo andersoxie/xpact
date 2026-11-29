@@ -1,5 +1,7 @@
 # Compiler assertion diagnostics
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This small, bounded Eiffel program deliberately violates one contract at a time.
 The runner builds it with the selected Linux compilers in three configurations:
 

@@ -1,5 +1,7 @@
 # xpact Windows Native Release
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The first native-library package is intentionally Windows x64 only. It ships
 the Eiffel-backed `xpact.dll`, the assertion-enabled `xpact_assertions.dll`,
 and their MSVC import libraries, not the bridge-only placeholder DLL/SO build.

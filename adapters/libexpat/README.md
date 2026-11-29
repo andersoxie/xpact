@@ -1,5 +1,7 @@
 # Upstream libexpat Test Adapter
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This adapter connects xpact to an upstream libexpat checkout, currently
 targeting Expat 2.8.1 (`R_2_8_1`).
 

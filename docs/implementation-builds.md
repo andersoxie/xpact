@@ -1,5 +1,7 @@
 # Pinned implementation builds
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This infrastructure builds our parser (`xpact`) and Finnian Reilly's parser
 (`xpact-core`) independently and records exactly what each build used. It now
 supports the implemented probe, catalog, W3C and regression profiles; the default

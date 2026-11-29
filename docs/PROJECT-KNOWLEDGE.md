@@ -1,5 +1,7 @@
 # Project knowledge and traceability
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **One map of the whole XPact project.** Every question someone can ask about the project, and the place in the repository that answers it.
 > State **2026-11-17** · branch `incremental-test` · live status: [CONTINUE-HERE.md](../student/CONTINUE-HERE.md) · overview with numbers: [Comprehensive Overview Summary](Comprehensive-Overview-Summary-of-the-Project.md) · decisions: [decision-log.md](decision-log.md)
 

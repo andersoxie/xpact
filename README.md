@@ -1,10 +1,21 @@
 # xpact
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 xpact is an Eiffel XML parser project inspired by Finnian Reilly's Eiffel.org
 proposal, "Finding a billion-user project for Eiffel: How DbC catches the
 security flaws that Rust misses."
 
 Tagline: **XML parsing, by contract.**
+
+## Try it online: [xpact.bsharp.se](https://xpact.bsharp.se/)
+
+| Page | What you get |
+|---|---|
+| [Online XML validator](https://xpact.bsharp.se/validator/) | Paste or upload XML: well-formed or not, the error code, line and column, every parser event |
+| [Documentation](https://xpact.bsharp.se/docs/) | Install XPact, the Expat-compatible C API, C and C# examples |
+| [Benchmarks and W3C conformance](https://xpact.bsharp.se/benchmarks/) | All 2,585 W3C XML test cases, speed against Expat |
+| [XPact vs Expat](https://xpact.bsharp.se/comparison/) | The full comparison report |
 
 The project goal is to use libexpat as the public reference point while keeping
 the parser semantics owned by Eiffel. The C code in `native/` is an ABI bridge:

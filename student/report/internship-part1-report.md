@@ -1,5 +1,7 @@
 # XPact: internship part 1, final report
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > **Period:** September to November 2026 (commits 14 Oct to 16 Nov 2026) · **Branch:** `incremental-test` @ `295ce61` · **Repository:** [andersoxie/xpact](https://github.com/andersoxie/xpact)
 > **Part 2:** resumes in a few weeks. Start with [CONTINUE-HERE.md](../CONTINUE-HERE.md) and [section 9](#9-plan-for-part-2) of this report.
 
