@@ -168,14 +168,14 @@ export function Home() {
             <Todo>Speed: a median of 18 times slower than native Expat through the same C API (#275)</Todo>
             <Todo>ISO-8859-1 input in small pieces is still slow (issue #272)</Todo>
           </ul>
-          <p className="small muted" style={{ marginTop: 10 }}>
+          <p className="small muted u-mt10">
             Details and evidence: <Link to="/benchmarks/">Benchmarks and conformance</Link> ·{" "}
             <a href={LINKS.plan}>project plan</a>
           </p>
         </div>
         <div className="card">
           <h2>Try XPact in three steps</h2>
-          <ol className="muted" style={{ paddingLeft: 20, marginBottom: 16 }}>
+          <ol className="muted u-pl20 u-mb16">
             <li>Open the validator.</li>
             <li>Paste XML or drop a file.</li>
             <li>Press Validate: see accepted or rejected, the error position and the parser events.</li>

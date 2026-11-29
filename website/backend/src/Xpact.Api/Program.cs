@@ -89,7 +89,19 @@ app.UseStaticFiles(SiteFiles.Options);
 ApiEndpoints.Map(app, xpact, maxBody);
 
 // The React site, when it has been built into wwwroot (scripts/publish.ps1).
-if (File.Exists(Path.Combine(app.Environment.WebRootPath ?? "wwwroot", "index.html")))
+string webRoot = app.Environment.WebRootPath ?? "wwwroot";
+if (File.Exists(Path.Combine(webRoot, "index.html")))
+{
+    // Prerendered pages (frontend/scripts/prerender.mjs, website/docs/seo.md): /docs and /docs/ get
+    // wwwroot/docs/index.html with the Docs text and head tags. UseDefaultFiles cannot do this, because
+    // routing runs first and the catch-all fallback below is already chosen for paths without a dot.
+    foreach (string dir in Directory.EnumerateDirectories(webRoot))
+    {
+        string name = Path.GetFileName(dir);
+        if (File.Exists(Path.Combine(dir, "index.html")))
+            app.MapFallbackToFile($"{name}/{{*path:nonfile}}", $"{name}/index.html", SiteFiles.Options);
+    }
     app.MapFallbackToFile("index.html", SiteFiles.Options);
+}
 
 await app.RunAsync();

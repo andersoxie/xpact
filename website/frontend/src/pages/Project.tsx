@@ -42,13 +42,13 @@ export function Project() {
       <section className="section">
         <div className="grid grid-4">
           {WORK.map((w) => (
-            <a key={w.area} className="card" href={w.href} style={{ color: "inherit" }}>
-              <h2 className="h3" style={{ color: "var(--accent)" }}>{w.area} ↗</h2>
+            <a key={w.area} className="card u-color-inherit" href={w.href}>
+              <h2 className="h3 u-accent">{w.area} ↗</h2>
               <p className="muted small">{w.what}</p>
             </a>
           ))}
         </div>
-        <p className="small muted" style={{ marginTop: 12 }}>
+        <p className="small muted u-mt12">
           <a href={AUTHOR.github}>GitHub profile ↗</a> · <a href={AUTHOR.pulls}>Merged pull requests ↗</a>
           {AUTHOR.linkedin && (
             <>
@@ -88,14 +88,14 @@ export function Project() {
       <section className="section grid grid-2">
         <div className="card">
           <h2>How the website works</h2>
-          <ol className="muted" style={{ paddingLeft: 20 }}>
+          <ol className="muted u-pl20">
             <li>The browser sends your XML to the API.</li>
             <li>The API checks the size and the request rate.</li>
             <li>It starts a separate worker process with a memory cap and a time limit.</li>
             <li>The worker calls <code>xpact.dll</code> and returns the result as JSON.</li>
             <li>The page shows the verdict, the error position and the events.</li>
           </ol>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted u-m0">
             The website is one client of the parser; XPact does not depend on it.{" "}
             <a href={repoFile("website/docs/architecture.md")}>Architecture</a>
           </p>
@@ -118,8 +118,8 @@ export function Project() {
 
 function LinkCard({ title, href, text }: Readonly<{ title: string; href: string; text: string }>) {
   return (
-    <a className="card" href={href} style={{ color: "inherit" }}>
-      <h2 className="h3" style={{ color: "var(--accent)" }}>{title} ↗</h2>
+    <a className="card u-color-inherit" href={href}>
+      <h2 className="h3 u-accent">{title} ↗</h2>
       <p className="muted small">{text}</p>
     </a>
   );

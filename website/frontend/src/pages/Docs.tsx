@@ -76,7 +76,7 @@ export function Docs() {
                 </tbody>
               </table>
             </div>
-            <p style={{ marginTop: 12 }}>
+            <p className="u-mt12">
               There are two builds of the library: <strong>production</strong> (<code>xpact.dll</code>, contracts
               off, faster) and <strong>assertions</strong> (<code>xpact_assertions.dll</code>, every contract checked,
               for testing).
@@ -132,7 +132,7 @@ git checkout ${BRANCH}
                 </tbody>
               </table>
             </div>
-            <p className="small muted" style={{ marginTop: 10 }}>
+            <p className="small muted u-mt10">
               Coverage of the whole Expat API: <a href={repoFile("docs/libexpat-api-compatibility.md")}>libexpat-api-compatibility.md</a>.
             </p>
           </section>

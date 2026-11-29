@@ -22,7 +22,7 @@ interface Props {
 export function BarChart({ bars, legend, caption }: Readonly<Props>) {
   const max = Math.max(...bars.map((b) => b.value), 1);
   return (
-    <figure style={{ margin: 0 }}>
+    <figure className="u-m0">
       {caption && <figcaption className="sr-only">{caption}</figcaption>}
       {legend && legend.length > 1 && (
         <div className="legend">

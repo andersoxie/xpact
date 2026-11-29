@@ -9,7 +9,7 @@
     <meta name="xpact-version" content="%VITE_XPACT_VERSION%" />
     <meta name="xpact-build" content="%VITE_XPACT_COMMIT%" />
     <!-- Dark is the default; a saved choice is applied before the first paint (no flash, no layout shift). -->
-    <script>try{var t=localStorage.getItem("theme"),d=document.documentElement.dataset;if(t==="system")delete d.theme;else if(t)d.theme=t}catch(e){/* storage blocked: keep dark */}</script>
+    <script src="/theme-init.js"></script>
     <!-- The build (scripts/prerender.mjs) replaces this title + marker with each page's own head tags. -->
     <title>XPact – XML Parser &amp; Online XML Validator</title><!--seo-head-->
   </head>

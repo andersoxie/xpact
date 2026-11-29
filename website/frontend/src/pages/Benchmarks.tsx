@@ -79,7 +79,7 @@ export function Benchmarks() {
                 </tbody>
               </table>
             </div>
-            <p className="small muted" style={{ marginTop: 10 }}>
+            <p className="small muted u-mt10">
               External entities through the C library: {c.dllExternalEntities.cases} / {c.dllExternalEntities.cases} in
               both builds. Measured {c.date}. {c.adjustments.length > 0 &&
                 `One catalog expectation follows the 5th edition: ${c.adjustments.map((a) => a.case_id).join(", ")}.`}{" "}
@@ -104,7 +104,7 @@ export function Benchmarks() {
               sub="the strictest comparison"
             />
             <div className="card">
-              <p className="small muted" style={{ margin: 0 }}>
+              <p className="small muted u-m0">
                 {comparison.data.note} <a href={comparison.data.source}>Comparison report</a>
               </p>
             </div>
@@ -124,7 +124,7 @@ export function Benchmarks() {
             <Stat label="Event checksum mismatches" value={fmt.format(benchmarks.data.fairSpeed.checksumMismatches)} sub="both parsers did the same work" />
             <Stat label="Not compared" value={fmt.format(benchmarks.data.fairSpeed.notCompared)} sub="ISO-8859-1 in 1-16 byte pieces timed out (#272)" />
           </div>
-          <div className="card" style={{ marginTop: 16 }}>
+          <div className="card u-mt16">
             <h3 className="h3">Whole 1 MB documents (UTF-8)</h3>
             <div className="table-wrap">
               <table>
@@ -150,7 +150,7 @@ export function Benchmarks() {
                 </tbody>
               </table>
             </div>
-            <p className="small muted" style={{ marginTop: 10, marginBottom: 0 }}>
+            <p className="small muted u-mt10 u-mb0">
               Measured {benchmarks.data.fairSpeed.generated}. <a href={benchmarks.data.fairSpeed.source}>Fair speed report</a>
               {" · "}
               <a href={benchmarks.data.fairSpeed.check}>Recheck after #273/#274</a>
@@ -167,7 +167,7 @@ export function Benchmarks() {
             {benchmarks.data.generated.split(" ")[0]}.
           </p>
           <div className="card">
-            <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
+            <div className="u-flex u-justify-end u-mb8">
               <button className="btn btn-sm" onClick={() => setShowTable((v) => !v)}>
                 {showTable ? "Show chart" : "Show table"}
               </button>
@@ -211,7 +211,7 @@ export function Benchmarks() {
               />
             )}
           </div>
-          <p className="small muted" style={{ marginTop: 10 }}>
+          <p className="small muted u-mt10">
             The Eiffel parser and the C library are now about as fast as Expat through Python; with callbacks the
             C library is about 2.3 times slower (see <a href="/docs#limits">known limitations</a>).{" "}
             <a href={benchmarks.data.source}>Benchmark report</a>

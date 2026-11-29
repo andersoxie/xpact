@@ -19,7 +19,7 @@
 | Check SEO of the build | `.\scripts\seo-check.ps1` |
 | Look at it | `npx vite preview --port 4173` → <http://localhost:4173/> (API on :5080 for live numbers) |
 
-Hosting is unchanged: `dist/` still goes into the API's `wwwroot`, and `UseDefaultFiles` + `MapFallbackToFile` serve the new `dist/<page>/index.html` files with no server change.
+Hosting: `dist/` still goes into the API's `wwwroot` (`publish.ps1` unchanged). **One server change was needed** (`Program.cs`): routing runs before `UseDefaultFiles`, so the catch-all `MapFallbackToFile("index.html")` answered `/docs/` with the home page. Each page folder now gets its own fallback (`docs/{*path:nonfile}` → `docs/index.html`); `/docs` and `/docs/` both work, no redirect. Test: `SiteFallbackTests` (6 cases; 2 fail on the old code).
 
 ---
 
@@ -39,7 +39,9 @@ Hosting is unchanged: `dist/` still goes into the API's `wwwroot`, and `UseDefau
 | ✅ | **Theme stored choice applied before first paint**; theme state made SSR-safe | No flash / layout shift (Core Web Vitals CLS), no hydration mismatch | `index.html`, `Layout.tsx` |
 | ✅ | Google Search Console verification tag **kept** | Needed for Search Console | `index.html` |
 
-Not changed: backend, `vite.config.ts` output folder, `publish.ps1`, `public/google24876eea1582a1a5.html` in `website/`. **No new packages** (only what `package-lock.json` already had).
+Not changed: `vite.config.ts` output folder, `publish.ps1`, security headers / CSP. **No new packages** (only what `package-lock.json` already had).
+
+**CSP:** the server's Content-Security-Policy (`script-src 'self'`, `style-src 'self'`) blocks inline scripts and `style=""` attributes in HTML. Prerendered HTML would carry them, so the theme script is a file (`public/theme-init.js`) and static inline styles became utility classes (`.u-*` in `src/styles/app.css`). Dynamic chart styles stay: React sets them from JavaScript, which CSP allows.
 
 ---
 
@@ -48,8 +50,10 @@ Not changed: backend, `vite.config.ts` output folder, `publish.ps1`, `public/goo
 - `npm run build` → 6 pages prerendered, `sitemap.xml: 6 pages`.
 - `.\scripts\seo-check.ps1` → **All SEO checks passed** (title, description, canonical, one H1, prerendered text, JSON-LD parses, verification tag; robots + sitemap).
 - Headless Chromium on `vite preview` + local API: every page shows the right title/canonical/robots; client navigation updates them; `/nope` → `noindex`; **0 console errors, 0 failed requests, no hydration warnings**.
+- **Real server** (`Xpact.Api`, Production, `--webroot frontend/dist`): `/`, `/docs`, `/docs/`, `/validator/`, `/benchmarks` each return their own title + canonical; `/sitemap.xml`, `/api/health` 200; all 6 pages in Chromium: dark theme, **0 CSP / console errors**.
+- Backend tests: 62 run, 43 pass, 19 fail — the **same 19 fail on unchanged `incremental-test`** (native `xpact.dll` not built on this PC: validate calls return `error`). New `SiteFallbackTests`: 6/6.
 
-⚠️ Limits: `/benchmarks/` has only ~540 chars in the prerendered HTML because its numbers come from the API after load (Google will still see them when it renders JS). `lastmod` is empty here because the copy is not committed.
+⚠️ Limits: `/benchmarks/` has only ~540 chars in the prerendered HTML because its numbers come from the API after load (Google will still see them when it renders JS). `lastmod` comes from the last git commit of each page's source file.
 
 ---
 
@@ -79,7 +83,7 @@ Run: `bash scripts/seo-audit.sh` (preview on `127.0.0.1:4173`) → JSON results 
 | ❌ | Sitemap discovery (live) | **404**: the live site is still the old version; submit after deploy |
 | ✅ | robots.txt reachable | pass |
 | ✅ | llms.txt | added `public/llms.txt` → pass (Google ignores it; Lighthouse checks it) |
-| ⚠️ | Unknown URLs | return **200** (index.html fallback) = soft 404. Page sets `noindex` in the browser; a real 404 needs a **server** change (`MapFallbackToFile` → only for known routes). Not done: hosting is off-limits. |
+| ⚠️ | Unknown URLs | return **200** (index.html fallback) = soft 404. Page sets `noindex` in the browser; a real 404 needs a **server** change (`MapFallbackToFile` → only for known routes). Not done here: one problem per PR; follow-up issue. |
 | ✅ | Live HTTPS / TLS / HSTS / CSP / http→https (308, 1 hop) | pass |
 | ⚠️ | Live `X-Content-Type-Options` | sent twice (`nosniff, nosniff`), Low. Server/proxy config, not changed |
 | ℹ️ | AI crawler groups, Content-Signal, Markdown delivery | optional, not added |
