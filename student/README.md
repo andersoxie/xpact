@@ -1,5 +1,7 @@
 # Student workspace (Mass)
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Everything produced for the ten-week xpact student assignment lives in this
 folder, so it stays separate from the parser code. The plan, the task register
 (A01–H06) and the suggested task selection come from

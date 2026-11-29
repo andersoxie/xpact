@@ -1,5 +1,7 @@
 # REST API
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 [← website README](../README.md)
 
 Base URL: the site itself (for example `http://localhost:5099`). All responses are JSON. Ready-made requests: [`backend/requests/xpact-api.http`](../backend/requests/xpact-api.http) and the [Postman collection](../backend/requests/xpact-api.postman_collection.json).

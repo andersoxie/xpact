@@ -1,5 +1,7 @@
 # PubMed DOCTYPE path and core comparison, 26 October 2026
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 This follows the [text-position study](pubmed-position-performance.md), whose
 fresh PubMed comparison measured an 8.99x lead for pinned Xpact-core. A source
 comparison found that an unloaded external DOCTYPE disabled xpact's existing

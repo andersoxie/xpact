@@ -1,5 +1,7 @@
 # 10-week plan
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **Repository context, 13 November 2026:** pinned core builds and the dual
 catalog, W3C and regression lanes are implemented; see [the build map](../docs/implementation-builds.md)
 and [Jenkins evidence](../docs/dual-implementation-jenkins.md). The

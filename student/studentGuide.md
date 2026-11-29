@@ -2,6 +2,8 @@
 
 # 🧭 Student guide: how to start on xpact
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **For a new student joining the project.** Read this first; it tells you what to read next, in which order, and how to work.
 
 ![Start](https://img.shields.io/badge/start-here-8a2be2?style=for-the-badge)

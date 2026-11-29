@@ -1,5 +1,7 @@
 # Gobo assertion performance and coverage
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The initial Gobo/EiffelStudio assertion comparison did not enable the same
 checks. Most of Gobo's large slowdown came from checking its Base library,
 including allocating integer invariants, while EiffelStudio disabled ordinary

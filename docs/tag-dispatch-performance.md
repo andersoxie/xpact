@@ -1,5 +1,7 @@
 # Tag-dispatch marker reuse
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 `XP_PARSER.parse_markup` checks fixed prefixes to distinguish end tags,
 comments, CDATA, processing instructions and declarations. Ordinary mutable
 manifest strings recreated those prefixes on each call. The 100-item catalog

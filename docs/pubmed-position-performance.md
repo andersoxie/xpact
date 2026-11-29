@@ -1,5 +1,7 @@
 # PubMed text-position profiling, 26 October 2026
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The [DOCTYPE follow-up](pubmed-doctype-performance.md) records the next
 core comparison and bounded no-op element-name/attribute path change.
 The measurements below retain this earlier campaign's provenance.

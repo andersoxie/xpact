@@ -1,5 +1,7 @@
 # Eiffel/GCC benchmarks in WSL2
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Use Linux EiffelStudio and the [Gobo Eiffel compiler](https://github.com/gobo-eiffel/gobo)
 (`gec`) inside WSL2 to compile the Eiffel benchmark with GCC and compare them
 with the libexpat C benchmark in the same Linux environment.

@@ -1,5 +1,7 @@
 # Chunked Parse CRC Harness
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 `tests/native/xpact_chunked_crc.c` is an expat-compatible C harness for
 measuring whether repeated `XML_Parse` calls over different chunk sizes produce
 the same parse event stream.

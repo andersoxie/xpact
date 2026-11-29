@@ -1,5 +1,7 @@
 # All Jenkins benchmark plots
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 The **All Benchmark Plots** report collects the current build's dual-parser
 comparison, Windows benchmarks, WSL benchmarks, and optional large XML
 benchmarks on one page. Open the report from the Jenkins build or its archived

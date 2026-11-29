@@ -1,5 +1,7 @@
 # Decision log
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 > Every project decision that changes how we work or what XPact does: **when, what, why, and where it is recorded.** Newest first.
 > Map of all project knowledge: [PROJECT-KNOWLEDGE.md](PROJECT-KNOWLEDGE.md) · live status: [CONTINUE-HERE.md](../student/CONTINUE-HERE.md)
 

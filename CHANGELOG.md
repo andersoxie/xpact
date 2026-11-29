@@ -1,5 +1,7 @@
 # XPact versions
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 XPact uses [semantic versions](https://semver.org): `MAJOR.MINOR.PATCH`.
 Everything before **1.0.0** is a pre-release: the open blockers (thread safety, the 10 MB input limit) are not fixed yet.
 

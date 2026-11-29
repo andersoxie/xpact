@@ -1,5 +1,7 @@
 # libexpat API Compatibility
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 xpact tracks the libexpat 2.8.1 public API surface. The source of truth for
 this checkpoint is `include/xpact.h`, with `src/xp_expat_api.e` keeping a
 contract-tested manifest of the public names.

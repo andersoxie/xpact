@@ -1,5 +1,7 @@
 # XML collections for xpact verification
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 Research date: 27 September 2026; implementation status reviewed 13 November 2026. This note supplements the ten-week student assignment, especially tasks G01 (portable corpus) and G03 (cross-engine comparison). Collection counts and external-source research retain their September date.
 
 **Recommendation:** use the W3C XML conformance suite as the main correctness collection, Xpact-core's fixtures for targeted regressions, SVG and selected libxml2 inputs for variety, and PubMed for large-file streaming tests. Keep assertions enabled in xpact and Xpact-core builds used for verification.

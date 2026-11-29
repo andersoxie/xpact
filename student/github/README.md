@@ -1,5 +1,7 @@
 # GitHub setup
 
+> 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
+
 **Scope reviewed 13 November 2026:** this page records the student workflow and
 the GitHub state checked in October. Issue, draft, board and branch-status rows
 below are historical observations, not a fresh tracker check. Before running
