@@ -29,6 +29,7 @@ export const AUTHOR = {
   name: "Masoud Dehdar",
   role: "Software Developer (internship), Bsharp, Sep–Nov 2026 (10 weeks)",
   github: "https://github.com/CodTanium",
+  repo: "https://github.com/CodTanium/mass-xpact",
   linkedin: "",
   pulls: `${REPO}/pulls?q=is%3Apr+is%3Amerged+author%3ACodTanium`,
 };
