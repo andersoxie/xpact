@@ -11,22 +11,29 @@ const Benchmarks = lazy(() => import("./pages/Benchmarks").then((m) => ({ defaul
 const Comparison = lazy(() => import("./pages/Comparison").then((m) => ({ default: m.Comparison })));
 const Project = lazy(() => import("./pages/Project").then((m) => ({ default: m.Project })));
 
+/** The page tree, shared by the browser (BrowserRouter) and the build-time prerender (StaticRouter). */
+export function AppRoutes() {
+  return (
+    <Suspense fallback={<p className="muted">Loading …</p>}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="validator" element={<Validator />} />
+          <Route path="docs" element={<Docs />} />
+          <Route path="benchmarks" element={<Benchmarks />} />
+          <Route path="comparison" element={<Comparison />} />
+          <Route path="project" element={<Project />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  );
+}
+
 export function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<p className="muted">Loading …</p>}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="validator" element={<Validator />} />
-            <Route path="docs" element={<Docs />} />
-            <Route path="benchmarks" element={<Benchmarks />} />
-            <Route path="comparison" element={<Comparison />} />
-            <Route path="project" element={<Project />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

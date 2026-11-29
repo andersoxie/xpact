@@ -1,0 +1,15 @@
+# XPact
+
+> XPact is an XML 1.0 (5th edition) parser written in Eiffel, with a C library that exports the Expat C API. This website offers a free online XML well-formedness validator, documentation, W3C conformance results and a comparison with Expat 2.8.1.
+
+## Pages
+
+- [Online XML validator](https://xpact.bsharp.se/validator/): paste or upload XML, see whether it is well-formed, the error code, line and column, and the parser events
+- [Documentation](https://xpact.bsharp.se/docs/): installation, the Expat-compatible C API, C and C# examples, REST API, supported features, known limitations
+- [Benchmarks and W3C conformance](https://xpact.bsharp.se/benchmarks/): W3C XML test suite results and speed compared with Expat
+- [XPact vs Expat](https://xpact.bsharp.se/comparison/): full comparison report on the W3C suite
+- [Project](https://xpact.bsharp.se/project/): roadmap, status and how to report a problem
+
+## Source
+
+- [GitHub repository](https://github.com/andersoxie/xpact)

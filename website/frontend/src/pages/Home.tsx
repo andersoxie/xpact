@@ -16,17 +16,17 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <h1>XPact: an XML parser you can check</h1>
+        <h1>XPact: an XML parser and online XML validator you can check</h1>
         <p className="lead">
           XPact is an XML parser written in <strong>Eiffel</strong>, with a C library that offers the same API as{" "}
           <a href={LINKS.expat}>Expat</a>, the widely used C parser. Every part of the parser carries contracts
           (preconditions, postconditions and invariants), and a special build checks them on every document.
         </p>
         <div className="hero-actions">
-          <Link to="/validator" className="btn btn-primary">
+          <Link to="/validator/" className="btn btn-primary">
             Try it on your XML ▸
           </Link>
-          <Link to="/docs" className="btn">
+          <Link to="/docs/" className="btn">
             Read the documentation
           </Link>
           <a href={LINKS.repo} className="btn">
@@ -75,6 +75,35 @@ export function Home() {
             <code>xpact.dll</code> exports the Expat C API (<code>XML_ParserCreate</code>, <code>XML_Parse</code>, the
             handler setters …), so a program written for Expat can use XPact. Its behaviour is measured against Expat
             2.8.1.
+          </p>
+        </div>
+      </section>
+
+      {/* Plain answers to what people search for (website/docs/seo.md, "Content"). */}
+      <section className="section grid grid-3">
+        <div className="card">
+          <h2 className="h3">What is an XML parser?</h2>
+          <p className="muted">
+            An XML parser reads XML text and turns it into something a program can use. A streaming (SAX-style) parser
+            like XPact and Expat calls your code for each start tag, text and end tag, so even very large documents
+            need little memory.
+          </p>
+        </div>
+        <div className="card">
+          <h2 className="h3">XML parsing vs XML validation</h2>
+          <p className="muted">
+            A <strong>well-formed</strong> document follows the XML 1.0 syntax rules: one root element, matching tags,
+            quoted attributes, legal characters. A <strong>valid</strong> document also matches a DTD or schema. The{" "}
+            <Link to="/validator/">online XML validator</Link> checks well-formedness; schema (XSD) validation is not
+            supported.
+          </p>
+        </div>
+        <div className="card">
+          <h2 className="h3">Who is XPact for?</h2>
+          <p className="muted">
+            Developers who need an XML parsing library for C or C# with the Expat API, and anyone who wants to check an
+            XML file quickly in the browser. Every result is backed by public{" "}
+            <Link to="/benchmarks/">W3C conformance results and benchmarks</Link>.
           </p>
         </div>
       </section>
@@ -139,19 +168,19 @@ export function Home() {
             <Todo>Speed: a median of 18 times slower than native Expat through the same C API (#275)</Todo>
             <Todo>ISO-8859-1 input in small pieces is still slow (issue #272)</Todo>
           </ul>
-          <p className="small muted" style={{ marginTop: 10 }}>
-            Details and evidence: <Link to="/benchmarks">Benchmarks and conformance</Link> ·{" "}
+          <p className="small muted u-mt10">
+            Details and evidence: <Link to="/benchmarks/">Benchmarks and conformance</Link> ·{" "}
             <a href={LINKS.plan}>project plan</a>
           </p>
         </div>
         <div className="card">
           <h2>Try XPact in three steps</h2>
-          <ol className="muted" style={{ paddingLeft: 20, marginBottom: 16 }}>
+          <ol className="muted u-pl20 u-mb16">
             <li>Open the validator.</li>
             <li>Paste XML or drop a file.</li>
             <li>Press Validate: see accepted or rejected, the error position and the parser events.</li>
           </ol>
-          <Link to="/validator" className="btn btn-primary">
+          <Link to="/validator/" className="btn btn-primary">
             Open the validator ▸
           </Link>
         </div>

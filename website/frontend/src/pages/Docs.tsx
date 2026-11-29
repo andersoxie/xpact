@@ -32,7 +32,7 @@ export function Docs() {
   return (
     <>
       <div className="page-head">
-        <h1>Documentation</h1>
+        <h1>XPact documentation: XML parsing library for C and C#</h1>
         <p>
           How to build XPact and use it from your own program. The full C header is{" "}
           <a href={LINKS.header}>include/xpact.h</a>; the design is described in the repository's{" "}
@@ -76,7 +76,7 @@ export function Docs() {
                 </tbody>
               </table>
             </div>
-            <p style={{ marginTop: 12 }}>
+            <p className="u-mt12">
               There are two builds of the library: <strong>production</strong> (<code>xpact.dll</code>, contracts
               off, faster) and <strong>assertions</strong> (<code>xpact_assertions.dll</code>, every contract checked,
               for testing).
@@ -132,7 +132,7 @@ git checkout ${BRANCH}
                 </tbody>
               </table>
             </div>
-            <p className="small muted" style={{ marginTop: 10 }}>
+            <p className="small muted u-mt10">
               Coverage of the whole Expat API: <a href={repoFile("docs/libexpat-api-compatibility.md")}>libexpat-api-compatibility.md</a>.
             </p>
           </section>

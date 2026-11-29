@@ -783,3 +783,30 @@ details.raw summary {
   color: var(--text-2);
   font-size: 0.9rem;
 }
+
+/* Utilities instead of inline style="" (website/docs/seo.md): pages are prerendered to HTML, and the
+   server's Content-Security-Policy (style-src 'self') blocks style attributes in HTML. !important keeps
+   the old inline-style priority. */
+.u-m0 { margin: 0 !important; }
+.u-mt8 { margin-top: 8px !important; }
+.u-mt10 { margin-top: 10px !important; }
+.u-mt12 { margin-top: 12px !important; }
+.u-mt16 { margin-top: 16px !important; }
+.u-mt40 { margin-top: 40px !important; }
+.u-mb0 { margin-bottom: 0 !important; }
+.u-mb6 { margin-bottom: 6px !important; }
+.u-mb8 { margin-bottom: 8px !important; }
+.u-mb12 { margin-bottom: 12px !important; }
+.u-mb14 { margin-bottom: 14px !important; }
+.u-mb16 { margin-bottom: 16px !important; }
+.u-pl20 { padding-left: 20px !important; }
+.u-pad-10-12 { padding: 10px 12px !important; }
+.u-color-inherit { color: inherit !important; }
+.u-accent { color: var(--accent) !important; }
+.u-fs-105 { font-size: 1.05rem !important; }
+.u-fs-130 { font-size: 1.3rem !important; }
+.u-w110 { width: 110px !important; }
+.u-flex { display: flex !important; }
+.u-justify-end { justify-content: flex-end !important; }
+.u-maxh320 { max-height: 320px !important; }
+.u-scroll-y { overflow-y: auto !important; }
