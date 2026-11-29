@@ -1,3 +1,5 @@
 # XPact website: every page may be indexed; the API is not a page.
 User-agent: *
 Disallow: /api/
+
+Sitemap: https://xpact.bsharp.se/sitemap.xml

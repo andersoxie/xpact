@@ -70,7 +70,7 @@ export function Validator() {
   return (
     <>
       <div className="page-head">
-        <h1>XML validator</h1>
+        <h1>Online XML validator</h1>
         <p>
           Paste a document or upload a file. XPact parses it on the server through its Expat-compatible C API and
           tells you whether it is <strong>well-formed</strong>. If not, it shows the error, with its line and column.
@@ -143,7 +143,7 @@ export function Validator() {
           />
 
           {preview && file && (
-            <p className="muted small" style={{ marginTop: 8 }}>
+            <p className="muted small u-mt8">
               Large file: the editor shows the first {fmtBytes(PREVIEW_BYTES)}, read-only. The whole file (
               {fmtBytes(file.size)}) is sent to the parser. Errors after the preview are reported by line and column.
             </p>
@@ -177,7 +177,7 @@ export function Validator() {
                   max={65536}
                   value={chunkSize}
                   onChange={(e) => setChunkSize(Number(e.target.value))}
-                  style={{ width: 110 }}
+                  className="u-w110"
                 />
               </label>
             )}
@@ -191,7 +191,7 @@ export function Validator() {
             </button>
           </div>
           {info && (
-            <p className="muted small" style={{ marginTop: 10 }}>
+            <p className="muted small u-mt10">
               Limits: {fmtBytes(info.limits.maxDocumentBytes)} per document · {info.limits.timeoutSeconds} s per parse ·{" "}
               {info.limits.requestsPerMinute} requests per minute. External entities and DTDs are never fetched.
             </p>
@@ -200,7 +200,7 @@ export function Validator() {
 
         <div>
           {error && (
-            <div className="alert" role="alert" style={{ marginBottom: 14 }}>
+            <div className="alert u-mb14" role="alert">
               {error}
             </div>
           )}
@@ -208,8 +208,8 @@ export function Validator() {
             <ResultPanel result={result} onGoToLine={(line) => editor.current?.goToLine(line)} />
           ) : (
             <div className="empty-state">
-              <p style={{ fontSize: "1.05rem", marginBottom: 6 }}>No result yet</p>
-              <p className="small" style={{ margin: 0 }}>
+              <p className="u-fs-105 u-mb6">No result yet</p>
+              <p className="small u-m0">
                 Press <strong>Validate</strong> to parse the document. Try “In pieces” with a size of 1: the verdict must
                 not change, however the document is cut.
               </p>

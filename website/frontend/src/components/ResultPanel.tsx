@@ -93,14 +93,14 @@ export function ResultPanel({ result, onGoToLine }: Readonly<Props>) {
             {result.events.truncated ? ` (first ${result.events.sample.length} shown)` : ""}.
             {result.verdict === "rejected" && " Events before the error are still delivered."}
           </p>
-          <div className="grid grid-4" style={{ marginBottom: 12 }}>
+          <div className="grid grid-4 u-mb12">
             <Count label="Start tags" value={result.events.startElements} />
             <Count label="End tags" value={result.events.endElements} />
             <Count label="Text runs" value={result.events.textChunks} />
             <Count label="Comments / PIs" value={result.events.comments + result.events.processingInstructions} />
           </div>
           {result.events.sample.length > 0 ? (
-            <div className="table-wrap" style={{ maxHeight: 320, overflowY: "auto" }}>
+            <div className="table-wrap u-maxh320 u-scroll-y">
               <table className="events-table">
                 <thead>
                   <tr>
@@ -139,9 +139,9 @@ export function ResultPanel({ result, onGoToLine }: Readonly<Props>) {
 
 function Count({ label, value }: Readonly<{ label: string; value: number }>) {
   return (
-    <div className="stat" style={{ padding: "10px 12px" }}>
+    <div className="stat u-pad-10-12">
       <div className="label">{label}</div>
-      <div className="value" style={{ fontSize: "1.3rem" }}>
+      <div className="value u-fs-130">
         {fmt.format(value)}
       </div>
     </div>

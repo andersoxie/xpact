@@ -1,27 +1,22 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { AUTHOR, LINKS } from "../data/site";
+import { applySeo } from "../seo/meta";
 
+// Trailing slashes: the same URL as the prerendered dist/<page>/index.html and the canonical tag.
 const NAV = [
   { to: "/", label: "Home", end: true },
-  { to: "/validator", label: "Validator" },
-  { to: "/docs", label: "Documentation" },
-  { to: "/benchmarks", label: "Benchmarks" },
-  { to: "/project", label: "Project" },
+  { to: "/validator/", label: "XML Validator" },
+  { to: "/docs/", label: "Documentation" },
+  { to: "/benchmarks/", label: "Benchmarks" },
+  { to: "/comparison/", label: "Comparison" },
+  { to: "/project/", label: "Project" },
 ];
 
-/** One title per page: search results, browser tabs and screen readers can tell the pages apart. */
-function usePageTitle() {
+/** One title, description and canonical per page (src/seo/meta.ts). */
+function usePageSeo() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    let path = pathname;
-    while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
-    const page = NAV.find((item) => item.to === path);
-    let title = "Page not found";
-    if (path === "/") title = "";
-    else if (page) title = page.label;
-    document.title = title ? `${title} · XPact XML Parser` : "XPact XML Parser";
-  }, [pathname]);
+  useEffect(() => applySeo(pathname), [pathname]);
 }
 
 type Theme = "light" | "dark" | "system";
@@ -31,14 +26,22 @@ const NEXT_THEME: Record<Theme, Theme> = { system: "light", light: "dark", dark:
 const THEME_LABEL: Record<Theme, string> = { system: "◐ Auto", light: "☀ Light", dark: "☾ Dark" };
 
 function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(() => {
-    try {
-      return (localStorage.getItem("theme") as Theme) || "system";
-    } catch {
-      return "system";
-    }
-  });
+  // Dark is the default for new visitors. Start as "dark" so the prerendered HTML and the first browser
+  // render match (no hydration error); the stored choice is read right after. index.html applies it
+  // before the first paint (no flash).
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
+    try {
+      const stored = localStorage.getItem("theme") as Theme | null;
+      if (stored) setTheme(stored);
+    } catch {
+      // Storage may be blocked; keep "dark".
+    }
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!loaded) return;
     const root = document.documentElement;
     if (theme === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", theme);
@@ -47,14 +50,14 @@ function useTheme(): [Theme, () => void] {
     } catch {
       // Storage may be blocked; the theme still applies for this visit.
     }
-  }, [theme]);
+  }, [theme, loaded]);
   const next = () => setTheme((t) => NEXT_THEME[t]);
   return [theme, next];
 }
 
 export function Layout() {
   const [theme, nextTheme] = useTheme();
-  usePageTitle();
+  usePageSeo();
   const themeLabel = THEME_LABEL[theme];
 
   return (
