@@ -91,9 +91,8 @@ export function Layout() {
       <footer className="site-footer">
         <div className="container footer-credit">
           <strong>Engine Development &amp; Quality Assurance</strong>
-          <span>Core engine development, native integration, XML parsing, debugging, and extensive conformance testing.</span>
+          <span>Core engine development, native integration, XML parsing, debugging, and extensive conformance testing contributed by {AUTHOR.name}.</span>
           <span>
-            Contributed by {AUTHOR.name} ·{" "}
             <a href={AUTHOR.repo} target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
