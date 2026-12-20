@@ -109,8 +109,8 @@ git checkout ${BRANCH}
           <section id="c-api">
             <h2>C API</h2>
             <p>
-              The library follows the Expat API, so Expat's documentation also applies. The functions most programs
-              need:
+              XPact follows the Expat C API. Check the functions your application uses, including its callbacks,
+              error paths and parser cleanup, against both libraries before switching.
             </p>
             <div className="table-wrap">
               <table>
@@ -133,7 +133,8 @@ git checkout ${BRANCH}
               </table>
             </div>
             <p className="small muted u-mt10">
-              Coverage of the whole Expat API: <a href={repoFile("docs/libexpat-api-compatibility.md")}>libexpat-api-compatibility.md</a>.
+              See <a href={repoFile("docs/libexpat-api-compatibility.md")}>API coverage</a> and the{" "}
+              <a href={repoFile("docs/drop-in-verification.md")}>CPython integration plan</a>. The earlier pilot found differences in Python’s XML tests.
             </p>
           </section>
 
@@ -158,6 +159,7 @@ int main(void) {
     const char *xml = "<catalog><book id=\\"1\\"/><book id=\\"2\\"/></catalog>";
     int depth = 0;
     XML_Parser p = XML_ParserCreate(NULL);
+    if (!p) return 1;
     XML_SetUserData(p, &depth);
     XML_SetElementHandler(p, on_start, on_end);
 
@@ -165,6 +167,8 @@ int main(void) {
         fprintf(stderr, "error %d: %s at line %lu, column %lu\\n",
                 XML_GetErrorCode(p), XML_ErrorString(XML_GetErrorCode(p)),
                 XML_GetCurrentLineNumber(p), XML_GetCurrentColumnNumber(p));
+        XML_ParserFree(p);
+        return 1;
     }
     XML_ParserFree(p);
     return 0;
@@ -178,18 +182,36 @@ int main(void) {
           <section id="example-cs">
             <h2>Example: C#</h2>
             <p>
-              The website itself calls XPact from C# with P/Invoke (<a href={repoFile("website/backend/src/Xpact.Worker/Native.cs")}>Native.cs</a>):
+              The <a href={repoFile("website/backend/src/Xpact.Worker/Native.cs")}>website worker</a> uses{" "}
+              <code>LibraryImport</code> for P/Invoke. For this <code>DllImport</code> example, enable unsafe code,
+              import <code>System</code> and{" "}
+              <code>System.Runtime.InteropServices</code>, and put these methods inside a class.
             </p>
             <pre>
               <code>{`[DllImport("xpact", CallingConvention = CallingConvention.Cdecl)]
-static extern IntPtr XML_ParserCreate(byte* encoding);
+static extern unsafe IntPtr XML_ParserCreate(byte* encoding);
 
 [DllImport("xpact", CallingConvention = CallingConvention.Cdecl)]
-static extern int XML_Parse(IntPtr parser, byte* s, int len, int isFinal);
+static extern unsafe int XML_Parse(IntPtr parser, byte* s, int len, int isFinal);
 
-IntPtr p = XML_ParserCreate(null);
-fixed (byte* bytes = document)
-    ok = XML_Parse(p, bytes, document.Length, 1) == 1;`}</code>
+[DllImport("xpact", CallingConvention = CallingConvention.Cdecl)]
+static extern void XML_ParserFree(IntPtr parser);
+
+static unsafe bool Parse(byte[] document)
+{
+    IntPtr p = XML_ParserCreate(null);
+    if (p == IntPtr.Zero) throw new InvalidOperationException("Parser creation failed");
+    try
+    {
+        byte[] buffer = document.Length == 0 ? new byte[1] : document;
+        fixed (byte* bytes = buffer)
+            return XML_Parse(p, bytes, document.Length, 1) == 1;
+    }
+    finally
+    {
+        XML_ParserFree(p);
+    }
+}`}</code>
             </pre>
           </section>
 
@@ -227,7 +249,9 @@ curl -H "Content-Type: application/json" \\
 
           <section id="limits">
             <h2>Known limitations</h2>
-            <p className="muted">Open issues, with their tracking numbers. Each one has a report in the repository.</p>
+            <p className="muted">
+              These observations come from 2026 builds. Follow each issue for its status and retest your chosen build.
+            </p>
             <div className="table-wrap">
               <table>
                 <thead>
@@ -239,12 +263,12 @@ curl -H "Content-Type: application/json" \\
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Input declared ISO-8859-1 and fed in pieces is decoded again on every call</td>
-                    <td>1 MB in 1 KB pieces: 46 s (Expat 0.2 s). UTF-8 and UTF-16 input in pieces is linear</td>
+                    <td>ISO-8859-1 input in small pieces</td>
+                    <td>The November benchmark recorded timeouts with 1–16 byte chunks.</td>
                     <td><a href={LINKS.issue(272)}>#272</a></td>
                   </tr>
                   <tr>
-                    <td>Threads take turns</td>
+                    <td>EiffelStudio DLL calls take turns</td>
                     <td>
                       Several threads, each with its own parser, are safe since #274, but their calls run one at a time
                       (Expat parses in parallel)
@@ -252,8 +276,8 @@ curl -H "Content-Type: application/json" \\
                     <td><a href={LINKS.issue(304)}>#304</a></td>
                   </tr>
                   <tr>
-                    <td>Speed</td>
-                    <td>A median of 18 times slower than native Expat 2.8.1 through the same C API (see Benchmarks)</td>
+                    <td>Native performance</td>
+                    <td>On 10 November 2026 the median XPact to Expat time ratio was 18.2× across 200 completed comparisons. Four timed out.</td>
                     <td><a href={LINKS.issue(275)}>#275</a></td>
                   </tr>
                   <tr>

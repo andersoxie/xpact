@@ -1,6 +1,10 @@
+﻿# Benchmarks
+
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
-﻿# Benchmarks
+For the [2027 plan](../student/PLAN.md), use the [native C comparison](performance-parity.md)
+to measure the DLLs under identical workloads. These historical process-level
+and Python binding results answer different questions.
 
 The benchmark runner also executes [W3C XML conformance tests](w3c-xml-conformance.md)
 for each selected Eiffel build and publishes their per-case results in Jenkins.

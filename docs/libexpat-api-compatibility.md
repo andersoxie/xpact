@@ -90,8 +90,11 @@ This does not establish bounded-memory streaming across every API path.
   and rejects unknown, unexpected, setup/teardown and incomplete results. It
   does not yet detect every expected test that starts passing while other
   expected failures remain; see [drop-in verification](drop-in-verification.md).
-- Public-application replacement verification, documented in
-  `docs/drop-in-verification.md`.
+- The [CPython experiment](drop-in-verification.md#what-the-cpython-experiment-established)
+  linked `pyexpat` but lost the accelerated ElementTree path. The
+  [fork plan](drop-in-verification.md#cpython-replacement-plan) covers the two
+  extension builds, tests, DLL identity and rollback. The [speed target](performance-parity.md)
+  is independent of API compatibility.
 
 Linux/WSL `libxpact.so` packaging is future platform work. It is not part of
 the initial Windows-only native release. The existing

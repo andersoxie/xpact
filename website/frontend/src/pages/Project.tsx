@@ -10,13 +10,13 @@ const WORK: { area: string; what: string; href: string }[] = [
 
 // The website's own development phases (website/guide.txt), with their state.
 const PHASES: { phase: number; deliverable: string; done: boolean; note: string }[] = [
-  { phase: 1, deliverable: "XPact native library works reliably", done: true, note: "W3C 2,585 cases, 0 failed; DLL smoke tests" },
+  { phase: 1, deliverable: "Run parser conformance and DLL smoke tests", done: true, note: "2,585 W3C cases with 0 failures. DLL smoke tests passed." },
   { phase: 2, deliverable: "ASP.NET Core API can call XPact", done: true, note: "Isolated worker process per document" },
-  { phase: 3, deliverable: "Postman tests for the API", done: true, note: "Postman collection, .http file, 19 xUnit end-to-end tests" },
+  { phase: 3, deliverable: "API test cases", done: true, note: "Postman collection and .http file. All 56 backend tests passed on 23 November 2026." },
   { phase: 4, deliverable: "React website with XML upload", done: true, note: "Paste, upload or drop a file" },
   { phase: 5, deliverable: "Display parsing errors and results", done: true, note: "Code, message, line/column, parser events" },
   { phase: 6, deliverable: "Documentation and benchmark pages", done: true, note: "Numbers exported from the repository reports" },
-  { phase: 7, deliverable: "Public deployment and security testing", done: false, note: "Local security tests done; not deployed yet" },
+  { phase: 7, deliverable: "Public deployment and local security testing", done: true, note: "Site published at xpact.bsharp.se. Security checks ran locally." },
 ];
 
 export function Project() {
@@ -35,7 +35,7 @@ export function Project() {
         <LinkCard title="Issues" href={LINKS.issues} text="One issue per bug, finding or task, each with a report and its evidence." />
         <LinkCard title="Project board" href={LINKS.board} text="What is being worked on: Todo → In progress → In review → Done." />
         <LinkCard title="Reports" href={LINKS.reports} text="Investigations, fixes and test runs, one folder per issue." />
-        <LinkCard title="Plan" href={LINKS.plan} text="The weekly plan and the list of what is left to do." />
+        <LinkCard title="14-week parser plan" href={LINKS.plan} text="11 January–18 April 2027. Match native libexpat performance and test XPact in a CPython v3.14.0 fork." />
         <LinkCard title="Website docs" href={LINKS.websiteDocs} text="Architecture, REST API, security and how to run this site." />
       </section>
 
@@ -60,7 +60,7 @@ export function Project() {
       </section>
 
       <section className="section">
-        <h2>Website roadmap</h2>
+        <h2>Website milestones</h2>
         <div className="table-wrap">
           <table>
             <thead>

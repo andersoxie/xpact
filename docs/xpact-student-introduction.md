@@ -2,41 +2,35 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
-A ten week university assignment
+Performance parity and a CPython fork
 
-Prepared for a student who has completed one year of university study
+A 14-week university assignment on Windows x64
 
-Original assignment: 27 September 2026. Current-status review: 13 November 2026.
+11 January to 18 April 2027. Final review on Friday 16 April.
 
-The W3C suite has now been run, and the repository includes pinned Xpact-core
-builds plus shared catalog, W3C and chunked-regression lanes. Start with
-[the current build map](implementation-builds.md), [W3C results](w3c-xml-conformance.md)
-and [the student evidence index](../student/README.md). The task register below
-preserves assignment IDs and proposed work; it is not a list of defects that
-all remain open. Recorded results always belong to their stated revision,
-compiler, profile and assertion mode.
+Start with the [weekly plan](../student/PLAN.md), the [native timing guide](performance-parity.md) and the [CPython integration guide](drop-in-verification.md). The [2026 plan](../student/PLAN-2026.md) preserves earlier work.
 
 ## Your assignment
 
 We are developing xpact, an XML parser written mainly in Eiffel. A parser reads structured text, checks whether it follows the rules of its format, and reports its contents to another program. Our aim is to offer an interface compatible with libexpat, an established XML parser, while using Eiffel contracts to make the implementation easier to check.
 
-Your assignment is to help us build confidence in the parser through clear tests and reproducible results. The main question is: **How can we demonstrate that xpact handles valid and invalid XML consistently, with assertions enabled?**
+The assignment asks two questions. **Can xpact match the speed of native libexpat? Can CPython use xpact without changing what its XML programs do?**
 
-You will learn the project, run examples, reproduce selected problems, and improve testing and verification with guidance. We do not expect prior knowledge of Eiffel, C interfaces, XML internals or performance measurement. These subjects can be learned as they become relevant.
+You will measure both libraries through the same C program and help switch a fork of CPython to xpact. A fork is a separate copy of the project where you can test changes and switch back. Start both comparisons in week 1.
 
-## A useful outcome after ten weeks
+## What you will deliver
 
-- A setup guide that another developer can follow.
-- A recorded baseline identifying the source revision, build settings and test commands.
-- A focused collection of tests for malformed input, callbacks and input split into chunks, including selected W3C cases with recorded sources and expectations.
-- One small, reviewed improvement to the test framework or verification scripts, or a well-supported explanation of a blocker with usable regression tests.
-- A final report and demonstration explaining the findings and remaining work.
+- A reproducible build record for xpact, native libexpat 2.8.1 and CPython v3.14.0.
+- A baseline and two final timing sessions with input hashes, raw samples and memory use.
+- A profiled optimization or a documented experiment, with tests for behavior and cleanup.
+- A reversible build patch, proof of the loaded parser and accelerator, and stock versus fork XML test logs.
+- A real XML import demonstration and separate conclusions for speed and application compatibility.
 
-If time permits, extend coverage in the existing Xpact-core comparison lanes using the same inputs and independent expectations. Pinned builds and catalog, W3C and chunked-regression adapters are implemented; a core native DLL adapter, complete parser replacement and production release remain wider project work. Your contribution should be small enough to understand, explain and verify yourself.
+A previous trial loaded xpact but lost the accelerated ElementTree path. Verify that both builds run the same code paths above the parser. Keep failures and skipped tests visible.
 
 ## How to use this guide
 
-Read the project explanation and first-week instructions before exploring the larger backlog. The ten-week plan is a starting point to agree with your supervisor. Adjust it to the university's learning outcomes and available study time. Later sections distinguish student-sized work from changes that need an experienced developer.
+Follow the first-session instructions and review the schedule each Friday. The 63 tasks at the back give background. Focus on the selected tasks and ask an experienced developer to review native memory and runtime changes.
 
 The project is still under development. A failing test can be a useful finding. Record what happened and ask for help understanding it; do not hide a failure to obtain a green result.
 
@@ -58,7 +52,7 @@ The document `<book><title>Hello</book>` has mismatched tags. A parser should re
 
 A file or network message may arrive in pieces. For example, the first chunk could be `<bo` and the second `ok/>`. An incremental parser remembers enough state to continue correctly. The final result should agree with parsing the same bytes in one call, although the boundaries between text callbacks may differ.
 
-Our production native adapter retains accumulated input, but eligible input now resumes from a parser checkpoint. Other cases still use replay. Xpact-core offers a separate design for keeping parsing state and consuming completed input, making it a candidate for an integration experiment.
+The native adapter keeps the input. It can resume eligible UTF-8 and UTF-16 streams from a checkpoint. Other paths replay input. Measure repeated work and memory separately, especially when the caller sends tiny chunks.
 
 ### Three names to keep separate
 
@@ -82,13 +76,13 @@ Eiffel supports Design by Contract. A **precondition** states what a routine exp
 
 For example, a parser may promise that successful completion leaves no unclosed elements. If the implementation reports success while that condition is false, a contract can reveal a programming error. Contracts only check the properties that have been written; they cannot prove every aspect of XML correctness.
 
-### The direction for production builds
+### Which build to measure
 
-Our intended policy is to **keep assertions enabled in production**, including optimized builds, and make that exact configuration the required test and benchmark target. An optimized or finalized build does not have to disable assertions.
+Use the finalized EiffelStudio **Production** DLL for the speed target. It runs with Eiffel assertions off. Compare it with native libexpat 2.8.1 Release on the same Windows x64 host.
 
-This direction has not yet been implemented throughout the build scripts. The current default tier named `Production` disables assertions, while a separate `Assertions` tier enables them. Updating the defaults, packaging, tests and documentation is an identified task. Record the configuration actually used, rather than relying on an artifact's name.
+Run correctness checks on both `xpact.dll` and `xpact_assertions.dll`. Report the checked build’s timing separately. A proposal to enable assertions in production remains a separate release decision.
 
-Assertions-enabled verification is the assignment's primary target. The proposed production policy has not replaced the current scripts: both assertion modes remain tested and the default native `Production` tier still disables assertions. Record that distinction when discussing release defaults or benchmark results.
+Record the loaded file path and SHA-256 hash before and after each run. A version string alone cannot tell you which DLL ran.
 
 ### How failures are handled
 
@@ -102,7 +96,7 @@ Unknown input makes explicit validation essential. Assertions add checks on the 
 
 ### Your role
 
-Use assertions-enabled builds for the main assignment. When a contract fails, save the smallest input that reproduces it, the exact command, the source revision and the error output. Discuss whether the parser, the contract or the test expectation needs correction. Do not disable a contract simply to make the test pass.
+When a contract fails, save the smallest input, exact command, source revision and error output. Check the same case in production. Review the parser, contract and expected result before changing any of them.
 
 <!-- pagebreak -->
 
@@ -118,15 +112,16 @@ Use a separate Git branch for your assignment. Learn to inspect changes, make a 
 
 The current native build path uses Windows, PowerShell, EiffelStudio and Microsoft C++ build tools. Git records source changes. Your supervisor should help you obtain a working compiler environment before you troubleshoot parser behavior.
 
-From the repository root, in a shell prepared for the compiler tools, the existing commands below select assertions explicitly. A command finishing is not proof that all tests passed: save the output and inspect failures with your supervisor.
+Run these commands from the repository root in a prepared PowerShell session. Save each command, exit code and test log. Stop on failure and check which build actually ran.
 
 ```powershell
 .\scripts\run_eiffel_test_matrix.ps1 -AssertionMode On -BuildMode Workbench
 .\scripts\run_eiffel_test_matrix.ps1 -AssertionMode On -BuildMode Finalized
+.\scripts\build_native_eiffel.ps1 -BuildTier Production
 .\scripts\build_native_eiffel.ps1 -BuildTier Assertions
 ```
 
-The native command creates the separate assertions-enabled library. The test harness must link to or load that library when it is the subject of a test. Confirm this with the supervisor; some scripts still default to the assertions-off artifact.
+Keep both DLLs. Before timing anything, run a valid and a malformed document through each. Check the callbacks and error location, then free the parser and run again with a fresh handle.
 
 ### A short map of the repository
 
@@ -143,30 +138,34 @@ Record the Git commit, compiler version, assertion settings, command, loaded lib
 
 <!-- pagebreak -->
 
-## A proposed ten week plan
+## The 14-week schedule
 
-Agree the scope with your supervisor at the beginning and review it each week. This is the original proposed schedule, not a current completion checklist. Testing and verification are the required work; extending the already implemented Xpact-core lanes is optional. See the dated work and current-status links in [the student plan](../student/PLAN.md).
+Weeks begin on Monday. Bring the evidence below to the Friday review. The [weekly plan](../student/PLAN.md) gives the tasks for each track and the decisions to make.
 
-| Week | Main activity | Evidence to bring to review |
+| Week | Dates and focus | Evidence for review |
 | --- | --- | --- |
-| 1 | Learn basic XML, the project structure and Git workflow. Build with help. | Setup notes and one successful example parse. |
-| 2 | Follow parser events and run the assertions-enabled tests. | Baseline log with revision, configuration, commands and known failures. |
-| 3 | Learn how the test runner reports failure. Reproduce a deliberately failing test. | A bounded failure-reporting fix or a precise proposal with evidence. |
-| 4 | Design small regressions and select 50–100 applicable W3C XML cases with your supervisor. | An input matrix with reviewed expected outcomes. |
-| 5 | Run selected small inputs with different callbacks and chunk boundaries. | Repeatable regressions and small bug reproductions. |
-| 6 | Pair on one manageable test-framework or verification-script improvement. | Before-and-after results and a reviewed change. |
-| 7 | Compare xpact and libexpat; expand to more applicable W3C cases as time permits. | A table of matches, differences and untested cases. |
-| 8 | Consolidate results and add selected SVG or libxml2 cases. Core integration remains optional. | Shared fixtures and comparison output, or documented integration requirements. |
-| 9 | Analyse results and draft the report. Try selected PubMed files if correctness checks permit. | Draft report and result tables tied to specific builds. |
-| 10 | Demonstrate the work, address review comments and hand it over. | Final report, tests, code or proposals, setup guide and follow-up list. |
+| 1 | 11–17 Jan · Pin the builds | Identify the reference DLL and stock CPython. |
+| 2 | 18–24 Jan · Establish baselines | Save timings, inputs and stock XML test results. |
+| 3 | 25–31 Jan · Switch the parser | Verify the DLL and the C accelerator in the fork. |
+| 4 | 1–7 Feb · Map the gaps | Reproduce failures and rank parser costs. |
+| 5 | 8–14 Feb · Reduce repeated work | Check one change against its original build. |
+| 6 | 15–21 Feb · Check streaming | Test chunk boundaries and parser reuse. |
+| 7 | 22–28 Feb · Review progress | Compare both tracks against week 2. |
+| 8 | 1–7 Mar · Reduce callback cost | Verify ownership, callbacks and cleanup. |
+| 9 | 8–14 Mar · Run a real import | Compare ordered records, time and memory. |
+| 10 | 15–21 Mar · Automate checks | Make wrong libraries and failures visible. |
+| 11 | 22–28 Mar · Stress the candidate | Run the full matrix and lifecycle tests. |
+| 12 | 29 Mar–4 Apr · Freeze and measure | Collect the first independent timing session. |
+| 13 | 5–11 Apr · Reproduce results | Repeat measurements and verify a clean rebuild. |
+| 14 | 12–18 Apr · Demonstrate and hand over | Publish the evidence and separate conclusions. |
 
-### Keep the work achievable
+### Decisions at review
 
-At the end of week 2, select one main improvement and a small input set. At the end of week 5, review what can realistically be completed. Reserve weeks 9 and 10 for explanation, review and handover.
+Freeze the cases in week 2. At week 7, compare each result with the baseline and prioritize the biggest remaining cost or consumer failure. Reserve weeks 12–14 for repeat runs, review and handover.
 
-Parser repairs remain the responsibility of experienced developers; your main contribution is tests, clear reproductions and verification of reviewed fixes. Use the existing Xpact-core adapters where their boundaries fit the chosen case, and document missing capabilities instead of treating the core native interface as already integrated.
+Keep the stock build working throughout. If the switch fails, reduce the failure to a test and keep the speed work moving independently.
 
-A suggested weekly update is half a page: what you tried, what the evidence shows, what is blocked and what you will do next. Agree the university's required report format and supervision arrangements at the start.
+Record the evidence, what remains blocked and the next experiment in a short weekly note.
 
 <!-- pagebreak -->
 
@@ -226,9 +225,9 @@ Select XML version, edition, namespace mode and external-entity policy from the 
 
 ### Comparing engines and testing large files
 
-Keep assertions enabled for the main student verification. Under G03, compare xpact and Expat through both parse APIs with recorded callback and chunk settings. Count accepted, rejected, skipped, crashed, timed-out and not-run cases separately. A correct rejection passes a negative test. Save mismatch traces and require every selected engine to run. F02 now has implemented direct Eiffel comparison lanes; extending them to more fixtures or the native DLL boundary remains optional D3 work.
+Use both assertion modes for verification. Under G03, compare xpact and Expat through both parse APIs with recorded callback and chunk settings. Count accepted, rejected, skipped, crashed, timed-out and missing cases separately. A correct rejection passes a negative test. Save mismatch traces.
 
-For later D3 large-file work, `build/large-xml-corpus/` already contains `pubmed26n0001.xml` at about 195 MB, `pubmed26n1380.xml` at about 10 MB and a derived sample of about 0.5 MB. Use practical chunk sizes for these files; reserve one-byte chunks for small fixtures. Record the sample's parent and extraction method. Apply G07 and G09 to comparable runs with elapsed time, completed parses and peak memory. Preserve the data sources and their usage notices.
+For the CPython import, pin the 53-record PubMed sample described in the [integration guide](drop-in-verification.md). Check input hashes and ordered record content before measuring time and memory. Larger PubMed files can exceed the native input limit. Keep their results separate and document sources and extraction steps.
 
 <!-- pagebreak -->
 
@@ -238,7 +237,7 @@ The following sections summarize the original review priorities and their curren
 
 ### Assertions enabled in production
 
-Update build defaults, release packaging, CI and benchmark scripts to use the assertions-enabled production configuration. CI means automated checks run when code changes. Make the documentation describe the same policy. A student can inventory and test the settings; an experienced developer should approve release and exception-handling changes.
+Task A03 describes a proposed policy change. Keep existing defaults fixed during this comparison. Record the actual compiler flags and library hashes for each run. Changes to release policy and exception handling need separate review.
 
 ### P0 reliable test and benchmark outcomes
 
@@ -260,7 +259,7 @@ Reset now clears handlers and context, rejects child resets and preserves requir
 
 ### P1 repeated work and memory use
 
-October profiling and position/materialization fixes are documented in [the performance history](performance-analysis.md). The production native adapter [resumes from checkpoints](incremental-resume.md) for eligible UTF-8 and UTF-16 input, retaining parser state. Full input buffers and replay fallbacks remain; extend memory and scaling checks across modes. Isolated incremental prototypes remain separate. Large parsing-engine changes remain outside the student's minimum scope.
+Use the [performance history](performance-analysis.md) to choose profiling questions. The native adapter [resumes from checkpoints](incremental-resume.md) for eligible UTF-8 and UTF-16 input. Full input buffers and replay fallbacks remain. Compare work counts, peak memory and retained memory after free.
 
 <!-- pagebreak -->
 
@@ -272,7 +271,7 @@ Xpact-core is already available through [pinned builds](implementation-builds.md
 
 The implemented lanes provide documented commands and a pinned Xpact-core build for their subsets. They do not replace xpact's production parser or complete the core native ABI. Attempt further integration only after the main verification deliverables are stable, with supervisor help for the adapter boundary.
 
-### The wider integration roadmap
+### Optional Xpact-core backend research
 
 Xpact-core's current source contains incremental parsing, DTD processing, namespaces and encoding codecs; parts of its README describe an older state. It offers useful scanner and buffer ideas. We should evaluate it behind our existing interface before deciding on adoption.
 
@@ -298,9 +297,9 @@ Extend the existing CRC infrastructure rather than start over. CRC is a compact 
 
 ## Performance and project terminology
 
-Only compare timings after the agreed correctness checks pass. Use identical inputs, callback work, lifecycle, machine and build settings. Record throughput, peak memory and bytes copied or reparsed. Historical speed claims are not a fresh comparison between these implementations.
+Divide xpact’s median milliseconds per document by libexpat’s median for the same input and settings. A ratio of 2.0 means twice the time. The priority target is at most 1.00 for each of 28 cases in both sessions. Report the wider 204 cases separately. A wrong or missing result cannot count as a speed win.
 
-Later work includes a reproducible Linux Eiffel-backed library, broader compiler and consumer ABI coverage, replacement testing in a real Expat-using application, an allocator-compatibility decision, AutoTest and fuzzing in CI, and measured performance-regression limits. Student stretch work could add chunk cases or automate results. Adoption and release decisions remain with the project maintainers.
+The application comparison uses stock CPython and the fork. Compare XML results, time and memory on the same import. Python overhead can hide a slow parser, so keep these results separate from the C benchmark.
 
 ### Terms you will meet
 
@@ -329,7 +328,7 @@ Use this as a reference while reading the backlog. You do not need to master eve
 
 ### One issue at a time
 
-Start with a small input and a written expectation. Run it against an identified build. If it fails, reduce the input while preserving the failure. Add a regression test and discuss the cause. Review any required parser repair with its developer, then rerun the focused tests and affected existing checks. Keep your own changes concentrated on tests and verification.
+Write down the expected result before you run the test. Reduce a failure to a small input and add a regression. With a developer, trace who owns the input buffer and callbacks through failure, reset and free. Keep one logical change per commit and rerun affected checks in both assertion modes.
 
 For each result, keep the input or its hash, source revision, compiler and assertion settings, callback configuration, chunk sizes, expected and actual outcomes, command and exit status. Separate confirmed observations from possible explanations. A green manifest or a count of test definitions is not evidence that those tests passed.
 
@@ -346,9 +345,9 @@ Repeat selected cases without callbacks and with start, end and text callbacks. 
 
 ### Completion and the university report
 
-The minimum outcome is a reproducible baseline, an agreed regression set, one reviewed contribution or demonstrated blocker, and a clear handover. A useful report explains the question, background, method, results, limitations and next steps. Include commands and input identifiers so another person can check the work. Discuss what you learned as well as what changed.
+Show how the week 2 baseline changed. Include the number of cases at parity, the worst remaining ratios, memory use, failures and missing evidence. Explain what you would try next and why.
 
-The wider roadmap remains: stronger coverage; remaining xpact correctness fixes; extending the implemented Xpact-core comparisons to missing boundaries; three-way compatibility tests; and fair performance measurement. Assertions-enabled production remains a proposed policy; current native production defaults and each benchmark's actual assertion settings must be stated explicitly.
+Demonstrate the stock interpreter, the xpact fork and the switch back. Supply build instructions, the patch and test logs. If a step is blocked, give the smallest reproduction and state exactly which claim remains unverified.
 
 ### Reading and source references
 
@@ -363,7 +362,7 @@ The wider roadmap remains: stronger coverage; remaining xpact correctness fixes;
 
 ## Complete task register
 
-These 63 task definitions cover the earlier code review, implementation comparison, assertions policy and XML corpus work. They preserve assignment IDs, not current completion status: for example, pinned core builds, comparison lanes and native-suite failure-name checks now exist. Check the linked implementation guides and dated [student plan](../student/PLAN.md) before selecting remaining work. Historical failures need reproduction; completing all 63 tasks is outside the ten-week assignment.
+These 63 task definitions preserve IDs from the earlier review. Some work has already been completed. Use the [2027 plan](../student/PLAN.md) to choose work and reproduce any historical failure on an identified build before treating it as current.
 
 ### Difficulty and student responsibility
 
@@ -374,7 +373,7 @@ These 63 task definitions cover the earlier code review, implementation comparis
 | D3 Advanced | Significant comparison design, parser knowledge or integration. An experienced developer guides the work closely. |
 | D4 Expert | Native memory, runtime, security or major parser-state changes. An experienced developer owns the implementation. |
 
-Difficulty describes the complete task, not the student's ability. For D3 and D4 tasks, a useful D2 contribution may be a fixture, reproduction or verification of a reviewed fix. A03 concerns the production policy; F02 is the optional student extension. Other integration and release tasks provide context for later work.
+Difficulty describes the whole task. For D3 and D4 work a student can own the fixtures, measurements and verification while a developer reviews the implementation. H03 is the main integration task this term.
 
 ### A Orientation and assertion policy
 
@@ -468,19 +467,19 @@ Difficulty describes the complete task, not the student's ability. For D3 and D4
 | G09 | D2 | Calibrate at least one second of in-process work; verify completion. Report median, dispersion, copied/reparsed/position-scanned bytes, allocations, callback transitions and retained-input or peak memory. Large-corpus analysis needs D3 guidance. |
 | G10 | D3 | Add statistically tolerant CI performance thresholds only after correctness and reproducibility pass. Publish revision, toolchain, input metadata and limitations with results. |
 
-### H Later platform and release work
+### H Application integration, platforms and release
 
 | ID | Level | Task and completion evidence |
 | --- | --- | --- |
 | H01 | D4 | Build and package an Eiffel-backed Linux libxpact.so with assertion, ABI and native-suite checks. The existing bridge-only WSL library does not complete this task. |
 | H02 | D3 | Broaden compiler, build-system and consumer ABI coverage. Produce repeatable packages with identified configurations, dependencies, headers, binaries and checksums. |
-| H03 | D3 | Test replacement in a real application, such as CPython. Keep separate reference and xpact runs; archive source revisions, patch, library checksum and test logs. |
+| H03 | D3 | Build a reversible CPython fork using xpact. Verify the loaded DLL, accelerated ElementTree, unchanged XML tests, a real import and rollback. Archive revisions, patch, hashes and logs. |
 | H04 | D4 | Decide and document allocation-hook compatibility. Implement promised semantics or narrow support explicitly; excluded injection tests do not excuse unsafe allocation/free ownership. |
 | H05 | D4 | Investigate later managed Eiffel or .NET and Python-facing adapters after native correctness and lifecycle support are stable. Define supported configurations and tests before claiming availability. |
 | H06 | D3 | Decide on Core adoption and release using conformance, memory, scaling, performance and consumer evidence. Retain separate implementations if integration does not meet the agreed criteria. |
 
 ### Suggested student selection
 
-Start with A01, A02, A04 and A06. Choose B01 and B02 as a small framework improvement, then focus on C02, C03 and a bounded part of C10. Use G01 and G03 for a reviewed W3C subset and xpact versus Expat comparison. Add SVG, libxml2 or selected PubMed files as progress permits. B04 or B05 is an alternative if failure accounting is most useful. F01 and F02 remain optional. Narrow this selection with your supervisor.
+Start with A02, A04 and A06 for builds, library identity and evidence. Use B06–B07 and G06–G10 for fair timing. Pick E03, E05 or E07 from the profile. Pair H03 with G03 and D06 to verify the CPython fork and parser lifecycle. Keep F02 optional.
 
 The register groups related subrequirements from the existing review into complete tasks. Groups B through E and G cover the earlier test, parser, compatibility and performance findings. Groups A and F add the assertions policy and recent Core comparison. Group H records the wider platform and release roadmap.

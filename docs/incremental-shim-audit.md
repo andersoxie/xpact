@@ -3,7 +3,7 @@
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
 This audit records native chunk-adapter behavior shared by the production
-checkpoint-resume path and its replay fallbacks.
+checkpoint-resume path and its accumulated-buffer replay fallbacks.
 
 It is intentionally a focused native API audit, not a claim that the production
 parser has already stopped using replay internally. Since mass-xpact #2 the

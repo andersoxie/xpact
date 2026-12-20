@@ -22,9 +22,25 @@ the parser semantics owned by Eiffel. The C code in `native/` is an ABI bridge:
 it exports libexpat-shaped symbols and delegates parsing to Eiffel classes. It
 is not intended to become a second C parser.
 
+## Next 14 weeks · 11 January to 18 April 2027
+
+The [project roadmap](docs/Xpact-future-plan.md) and [weekly plan](student/PLAN.md)
+focus on two questions. Both need fresh measurements.
+
+| Goal | How we will check it |
+|---|---|
+| [Match native libexpat 2.8.1](docs/performance-parity.md) | Time the same C caller against both Windows x64 DLLs. Target a median time ratio of **1.00 or less** on each of 28 priority workloads in two sessions. Report the full 204-case matrix separately. |
+| [Switch a CPython fork to xpact](docs/drop-in-verification.md#cpython-replacement-plan) | Build stock CPython v3.14.0 and a reversible xpact variant. Verify the loaded DLL and C accelerator, compare ten XML test modules, import the same 53 PubMed records and switch back. |
+
+The [earlier module experiment](docs/drop-in-verification.md#what-the-cpython-experiment-established)
+exposed test failures and a fallback to Python code. A full application
+replacement remains open. See [getting started](student/CONTINUE-HERE.md) and
+the student introduction in [Markdown](docs/xpact-student-introduction.md)
+or [Word](docs/xpact-student-introduction.docx).
+
 ## Current Status
 
-**Version 0.10.0** (milestone, 2026-11-19). What each version contains: [CHANGELOG.md](CHANGELOG.md).
+See [VERSION](VERSION) and the [changelog](CHANGELOG.md) for the current version. The table covers the 19 November 2026 milestone.
 
 | Highlights at 0.10.0 | Result |
 |---|---|
@@ -128,10 +144,10 @@ Before calling xpact a credible drop-in replacement, the project still needs:
   complete input buffers remain; see [incremental resume](docs/incremental-resume.md);
 - tighter expected-failure accounting that detects individual unexpected
   passes even when other expected failures remain in the same native-suite run;
-- further performance work: extending the existing slice and deferred-materialization
-  paths, string-pool recycling, and a native byte-buffer parse path;
-- replacement testing in at least one public application that normally builds
-  against libexpat;
+- [profile-guided improvements](docs/performance-parity.md) to scanning, copying,
+  allocation and callback costs with regression and resource checks;
+- [CPython integration](docs/drop-in-verification.md) with a repeatable fork
+  build, a verified accelerator and rollback evidence;
 - Linux/WSL packaging for an Eiffel-backed `libxpact.so`;
 - broader consumer ABI coverage across compilers and build systems;
 - a release decision on whether allocator-injection semantics are intentionally
@@ -141,7 +157,9 @@ Before calling xpact a credible drop-in replacement, the project still needs:
 
 ## Reading Order
 
-Start here, then read:
+For the [2027 work](student/PLAN.md), start with the
+[first session](student/CONTINUE-HERE.md). The following guides cover the
+design, historical measurements and test infrastructure.
 
 1. `docs/article-reading-guide.md` for how the repository maps to the original
    Eiffel.org article and the Design by Contract argument.
@@ -181,9 +199,8 @@ Start here, then read:
 ## Build And Verify
 
 For independent builds of our parser and a pinned Finnian Xpact-core revision,
-see [Pinned implementation builds](docs/implementation-builds.md). This first
-integration step provides isolated build probes and provenance; shared test
-and benchmark execution follows separately.
+see [Pinned implementation builds](docs/implementation-builds.md). For the
+Windows C API comparison, use [the native benchmark instructions](docs/performance-parity.md).
 
 The first complete comparison path is [the focused dual catalog lane](docs/dual-catalog-lane.md):
 `scripts/run_dual_catalog.ps1` qualifies both implementations, then measures only
@@ -304,8 +321,12 @@ or `-EiffelCompiler EiffelStudio` to select just one compiler.
 See [WSL2 Eiffel/GCC benchmarks](docs/wsl-benchmarks.md) for setup, timing
 methodology, and the Jenkins lane.
 
-Run opt-in large XML benchmarks with pre-decompressed real XML files:
+For the [CPython workload](docs/drop-in-verification.md#elementtree-application-workload),
+use the pinned extract. The optional native macro-benchmark below assumes the
+finalized benchmark executable and production DLL have already been built.
 
 ```powershell
-.\scripts\run_large_xml_benchmarks.ps1 -XmlFile C:\data\pubmed\pubmed25n0001.xml
+.\scripts\run_large_xml_benchmarks.ps1 `
+  -XmlFile .\build\large-xml-corpus\pubmed26n1380-first-records-512k.xml `
+  -SkipBuild -NoPublishDocs
 ```

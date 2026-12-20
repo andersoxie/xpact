@@ -5,6 +5,26 @@
 For the case-by-case inventory used to prepare dual xpact/Xpact-core execution,
 see [Dual-implementation coverage inventory](implementation-coverage.md).
 
+## Checks for the 2027 performance and integration work
+
+Run these checks before accepting an optimization. Keep the same binary hashes
+through [native timings](performance-parity.md) and [application tests](drop-in-verification.md).
+Compare each build with its recorded baseline and publish any missing cases.
+
+| Boundary | Test sequence | Evidence |
+|---|---|---|
+| Eiffel | Run the four configurations below. Check valid, malformed and incomplete final input. | Exit status and named failures per configuration. Report [W3C](w3c-xml-conformance.md) verdict checks and crash-only cases separately. |
+| Native C | Feed split bytes, suspend, resume and finish. Separately fail a parse, reset, register fresh handlers, parse again and free. | Compare events, errors, byte positions and input context with libexpat. Exercise both parse APIs and the [shim audit](incremental-shim-audit.md). |
+| .NET caller | Run [XpactDllTests](../tests/dotnet/XpactDllTests/README.md) against each DLL and the reference. | Retain per-case logs for all 4,308 cases. Check callback and position differences separately from verdicts. |
+| CPython | Load both extensions, run all ten modules and import the same records. Restore stock and repeat. | Library identity, accelerator check, test IDs, errors, skips and ordered output digest. |
+| Resource lifetime | Repeat success and failure cycles. After an internal Eiffel exception, capture the error, dispose of the handle and create another parser. Finish independent worker calls before freeing their state. | Show that buffers, callbacks and handles are released. Record peak and retained memory, timeouts and any callbacks after disposal. |
+
+Keep the [native Expat suite](libexpat-parity.md) results alongside these
+checks. Record the names of expected failures and investigate changes in
+either direction, even when the totals stay the same.
+
+## Eiffel regression builds
+
 The Windows EiffelStudio regression matrix keeps two lanes side by side:
 
 | Lane | ECF target | Eiffel assertions | Purpose |

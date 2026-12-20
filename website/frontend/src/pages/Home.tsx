@@ -3,7 +3,7 @@ import { getConformance, getComparison, getTesting } from "../api/client";
 import type { Metric } from "../api/types";
 import { useFetch } from "../api/useFetch";
 import { Stat } from "../components/Stat";
-import { LINKS } from "../data/site";
+import { LINKS, repoFile } from "../data/site";
 
 const fmt = new Intl.NumberFormat("en");
 
@@ -18,9 +18,8 @@ export function Home() {
       <section className="hero">
         <h1>XPact: an XML parser and online XML validator you can check</h1>
         <p className="lead">
-          XPact is an XML parser written in <strong>Eiffel</strong>, with a C library that offers the same API as{" "}
-          <a href={LINKS.expat}>Expat</a>, the widely used C parser. Every part of the parser carries contracts
-          (preconditions, postconditions and invariants), and a special build checks them on every document.
+          XPact is an XML parser written in <strong>Eiffel</strong>. Its C library targets the{" "}
+          <a href={LINKS.expat}>Expat</a> API. An assertions build checks Eiffel contracts while parsing.
         </p>
         <div className="hero-actions">
           <Link to="/validator/" className="btn btn-primary">
@@ -72,9 +71,9 @@ export function Home() {
         <div className="card">
           <h2 className="h3">How does it relate to Expat?</h2>
           <p className="muted">
-            <code>xpact.dll</code> exports the Expat C API (<code>XML_ParserCreate</code>, <code>XML_Parse</code>, the
-            handler setters …), so a program written for Expat can use XPact. Its behaviour is measured against Expat
-            2.8.1.
+            <code>xpact.dll</code> exports familiar functions such as <code>XML_ParserCreate</code> and{" "}
+            <code>XML_Parse</code>. Error codes and callbacks can differ. The{" "}
+            <a href={LINKS.plan}>14-week plan</a> targets native libexpat speed and tests the switch in CPython.
           </p>
         </div>
       </section>
@@ -84,9 +83,9 @@ export function Home() {
         <div className="card">
           <h2 className="h3">What is an XML parser?</h2>
           <p className="muted">
-            An XML parser reads XML text and turns it into something a program can use. A streaming (SAX-style) parser
-            like XPact and Expat calls your code for each start tag, text and end tag, so even very large documents
-            need little memory.
+            An XML parser reads XML text and turns it into something a program can use. Event-based parsers such
+            as XPact and Expat call your code for start tags, text and end tags. Check input limits and memory use
+            with your own documents.
           </p>
         </div>
         <div className="card">
@@ -111,12 +110,16 @@ export function Home() {
       {testing.data && (
         <>
           <section className="section">
-            <h2>Tested hard</h2>
+            <h2>November 2026 test results</h2>
             <p className="muted">
               Eleven test areas, from the W3C suite to fuzzing, security attacks and real-world corpora, each compared
-              with Expat, plus the project's own C#, Python and Eiffel suites. {testing.data.note} Under each number:
-              ✅ passed; without a tick: passed with known differences or limits (each one written up).{" "}
+              with Expat, plus the project's own C#, Python and Eiffel suites. {testing.data.note}{" "}
               <a href={testing.data.source}>Evidence and sources ↗</a>
+            </p>
+            <p className="muted">
+              The 8 November CPython summary counted 942 of 976 as passes by subtracting only the 34 failures.
+              The <a href={repoFile("student/results/AlotOfTests-2026-11-08/console/10-xpact.txt")}>test log</a>{" "}
+              also records two errors, three expected failures and 43 skips. Nineteen skips required the ElementTree accelerator.
             </p>
             <div className="grid grid-4">
               {testing.data.testing.map((m) => (
@@ -154,19 +157,19 @@ export function Home() {
 
       <section className="section grid grid-2">
         <div className="card">
-          <h2>Current status</h2>
+          <h2>2026 results and open work</h2>
           <ul className="check-list">
             <Done>Builds on Windows: Eiffel parser, native DLL, assertions build</Done>
             <Done>W3C XML conformance suite: all 2,585 cases run, 0 failed in both builds</Done>
             <Done>External entities through the C API: 247 / 247</Done>
-            <Done>Same accept/reject verdict as Expat in every compared case</Done>
+            <Done>Same verdict as Expat in all 1,302 document and chunking pairs in the November comparison</Done>
             <Todo>Error codes and events identical to Expat in every case (most match; see the open issues)</Todo>
             <Done>Fast incremental parsing through the DLL: 131 KB fed byte by byte in 0.1 s (was 50 min)</Done>
             <Done>Billion-laughs protection as in Expat (amplification rule, error 43)</Done>
             <Done>An internal error in the DLL returns an error code instead of ending the program (#273)</Done>
-            <Done>Safe to use from several threads, each with its own parser; calls take turns (#274)</Done>
-            <Todo>Speed: a median of 18 times slower than native Expat through the same C API (#275)</Todo>
-            <Todo>ISO-8859-1 input in small pieces is still slow (issue #272)</Todo>
+            <Done>Separate parsers on multiple threads with serialized calls in the EiffelStudio DLL (#274)</Done>
+            <Todo>Match native libexpat 2.8.1 on Windows x64 across 28 priority configurations</Todo>
+            <Todo>Test a CPython v3.14.0 fork with XPact and verify the switch back to Expat</Todo>
           </ul>
           <p className="small muted u-mt10">
             Details and evidence: <Link to="/benchmarks/">Benchmarks and conformance</Link> ·{" "}

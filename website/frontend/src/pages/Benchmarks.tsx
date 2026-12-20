@@ -28,8 +28,9 @@ export function Benchmarks() {
       <div className="page-head">
         <h1>XML parser benchmarks and W3C conformance</h1>
         <p>
-          The evidence behind the parser: how it scores on the official W3C test suite, how it compares with Expat, and
-          how fast it is. The numbers come straight from the reports in the repository; each section links to its source.
+          These reports cover October and November 2026. The <a href={LINKS.plan}>2027 plan</a> calls for fresh
+          Windows x64 measurements against native libexpat 2.8.1 and separate tests in a CPython fork.
+          The <a href="/comparison/">four-way comparison</a> includes a separate Linux catalog benchmark.
         </p>
       </div>
 
@@ -80,8 +81,8 @@ export function Benchmarks() {
               </table>
             </div>
             <p className="small muted u-mt10">
-              External entities through the C library: {c.dllExternalEntities.cases} / {c.dllExternalEntities.cases} in
-              both builds. Measured {c.date}. {c.adjustments.length > 0 &&
+              W3C run on {c.date}. The separate C library check on 28 October 2026 passed{" "}
+              {c.dllExternalEntities.cases} / {c.dllExternalEntities.cases} external entity cases in both builds. {c.adjustments.length > 0 &&
                 `One catalog expectation follows the 5th edition: ${c.adjustments.map((a) => a.case_id).join(", ")}.`}{" "}
               <a href={c.source}>Full report</a> · <a href={LINKS.w3cDoc}>how the suite is run</a>
             </p>
@@ -116,12 +117,13 @@ export function Benchmarks() {
         <section className="section">
           <h2>Speed against native Expat 2.8.1</h2>
           <p className="muted">
-            Both DLLs loaded by the same C program through the same <code>expat.h</code> API, 5 shapes × 3 sizes × 6
-            piece sizes, callbacks on and off. A ratio of 1 means as fast; 18 means 18 times slower.
+            One C program loaded both DLLs through the same <code>expat.h</code> API and timed each workload with
+            callbacks on and off. Divide XPact’s median time per document by Expat’s. The 2027 target is 1.00 or
+            less for each of 28 priority configurations in two independent sessions. Report the full 204 separately.
           </p>
           <div className="grid grid-3">
             <Stat label="Median ratio, xpact / Expat" value={`${benchmarks.data.fairSpeed.medianRatio}×`} sub={`over ${fmt.format(benchmarks.data.fairSpeed.cells)} measured cells`} />
-            <Stat label="Event checksum mismatches" value={fmt.format(benchmarks.data.fairSpeed.checksumMismatches)} sub="both parsers did the same work" />
+            <Stat label="Event checksum mismatches" value={fmt.format(benchmarks.data.fairSpeed.checksumMismatches)} sub="completed comparisons with callbacks" />
             <Stat label="Not compared" value={fmt.format(benchmarks.data.fairSpeed.notCompared)} sub="ISO-8859-1 in 1-16 byte pieces timed out (#272)" />
           </div>
           <div className="card u-mt16">
@@ -161,7 +163,7 @@ export function Benchmarks() {
 
       {benchmarks.data && (
         <section className="section">
-          <h2>Speed</h2>
+          <h2>Catalog throughput with a Python reference</h2>
           <p className="muted">
             Documents per second (higher is better). Workload: {benchmarks.data.workload}. Measured{" "}
             {benchmarks.data.generated.split(" ")[0]}.
@@ -212,8 +214,8 @@ export function Benchmarks() {
             )}
           </div>
           <p className="small muted u-mt10">
-            The Eiffel parser and the C library are now about as fast as Expat through Python; with callbacks the
-            C library is about 2.3 times slower (see <a href="/docs#limits">known limitations</a>).{" "}
+            Here Expat runs through Python’s <code>pyexpat</code>. The language bindings, callbacks and parser
+            reuse differ across rows. Use the native DLL comparison above to assess parser speed.{" "}
             <a href={benchmarks.data.source}>Benchmark report</a>
           </p>
         </section>
