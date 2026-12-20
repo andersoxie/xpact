@@ -1,5 +1,14 @@
 # Results
 
+For the [2027 plan](../PLAN.md), use a fresh directory per build and session,
+for example `2027-01-22-baseline/`. Include an index of raw data, commands,
+toolchain versions, source revisions, input and binary hashes, test IDs, errors,
+skips and memory measurements. Keep [native timings](../../docs/performance-parity.md)
+and [application results](../../docs/drop-in-verification.md) separate.
+Record incomplete runs explicitly and link the bundle in the weekly note.
+
+## Earlier evidence
+
 Evidence for **task work that is not a code fix**: investigations, orientation
 notes, measurements and data sets, e.g. `A01-orientation/` or the
 [`xmlconf-crashes-2026-10-14/`](xmlconf-crashes-2026-10-14/) analysis.

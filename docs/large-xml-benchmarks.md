@@ -1,6 +1,11 @@
+﻿# Large XML Benchmarks
+
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
-﻿# Large XML Benchmarks
+The [2027 CPython workload](drop-in-verification.md#elementtree-application-workload)
+uses a pinned 53-record PubMed extract. Verify its hash before comparing
+outputs. The complete files in this historical campaign may exceed the
+Windows DLL's 10 MiB input budget.
 
 This is the historical **4 June 2026** whole-file campaign. Later
 [parser profiling](parser-profile-performance.md) and the

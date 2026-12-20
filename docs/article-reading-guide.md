@@ -78,7 +78,10 @@ that means layered verification:
 - Public-application replacement tests check the library outside its own
   repository.
 
-`docs/drop-in-verification.md` turns that into a Jenkins plan.
+The [2027 roadmap](Xpact-future-plan.md) puts this into practice by comparing
+[native DLL timings](performance-parity.md) and testing a reversible
+[CPython fork](drop-in-verification.md). A working integration must run
+the accelerated XML code path and preserve the application’s output.
 
 ## How The Performance Update Maps To xpact
 

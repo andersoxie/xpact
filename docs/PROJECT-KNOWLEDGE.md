@@ -25,9 +25,10 @@
 | 🎯 Goal and scope | [README.md](../README.md), [student introduction](xpact-student-introduction.md) | Eiffel XML parser with an Expat-compatible C API; task register A01-H06 |
 | ✅ To-do list (issues) | [open issues](https://github.com/andersoxie/xpact/issues) | **15 open** on 2026-11-17: #13, #123, #126, #170, #171, #176, #210, #211, #272, #293, #304, #415, #420, #431, #432 |
 | 🏷️ Labels | `bug`, `test`, `build`, `documentation`, `regression`, `investigation`, `type:finding`, `type:task`, `group:*`, `P0`/`P1`, `D1`-`D4` | recorded in [student/github/](../student/github/README.md) |
-| 📅 Milestones and plan | [PLAN.md](../student/PLAN.md) (10-week plan, task status, history) | weeks 1-9 ✅, week 10 (handover) 🟡 |
-| ➡️ What to do next | [CONTINUE-HERE.md §3](../student/CONTINUE-HERE.md#3-next-in-this-order), [HANDOVER.md §2](../student/HANDOVER.md) | with time estimates |
-| 🗺️ Roadmap | strategy: [Xpact-future-plan.md](Xpact-future-plan.md) · website: [roadmap.md](../website/docs/roadmap.md) · parser: [overview §7-§9](Comprehensive-Overview-Summary-of-the-Project.md#7-left-to-do) | incl. the road to commercial use |
+| 📅 2027 schedule | [14 weeks](../student/PLAN.md), [first session](../student/CONTINUE-HERE.md) | 11 January to 18 April 2027 |
+| 🎯 Acceptance criteria | [Native timings](performance-parity.md), [CPython integration](drop-in-verification.md) | Report speed and application compatibility separately. |
+| 🗺️ Roadmaps | [Parser](Xpact-future-plan.md), [website](../website/docs/roadmap.md) | [Earlier strategy](Xpact-future-plan-2026.md) |
+| 2026 history | [Plan](../student/PLAN-2026.md), [next steps](../student/CONTINUE-HERE-2026.md#3-next-in-this-order), [handover](../student/HANDOVER.md) | Prior work and estimates |
 | 📋 Requirements | W3C XML 1.0 conformance; same behaviour as Expat 2.8.1 ([libexpat-parity.md](libexpat-parity.md), [libexpat-api-compatibility.md](libexpat-api-compatibility.md)) | |
 | ❓ Questions for the supervisor | #304, #293, #211, #171, #13, licence, deployment ([HANDOVER.md](../student/HANDOVER.md)) | 🟡 to send in one batch |
 
@@ -71,7 +72,7 @@
 | 🏛️ Architecture | [design-overview.md](design-overview.md), website [architecture.md](../website/docs/architecture.md) | ✅ |
 | 🧩 Diagrams | [docs/bon/](bon/) (BON class diagrams), mermaid diagrams in the reports | 🟡 not updated for the Gobo build |
 | 🔌 API | [include/xpact.h](../include/xpact.h) (Expat 2.8.1 surface), [libexpat-api-compatibility.md](libexpat-api-compatibility.md), website [api.md](../website/docs/api.md) | 🔴 no generated API reference |
-| 🛠️ Setup | [setup-guide.md](../student/report/setup-guide.md), [CONTINUE-HERE.md §4](../student/CONTINUE-HERE.md), website [development.md](../website/docs/development.md), [docker.md](../website/docs/docker.md) | ✅ |
+| 🛠️ Setup | [setup-guide.md](../student/report/setup-guide.md), [2026 setup](../student/CONTINUE-HERE-2026.md#4-setup-on-a-new-pc), website [development.md](../website/docs/development.md), [docker.md](../website/docs/docker.md) | ✅ |
 | 🧱 Builds | [implementation-builds.md](implementation-builds.md), [platform-builds.md](platform-builds.md), Gobo: [gobo-dll](../reports/gobo-dll/README.md) | ✅ Windows; Linux 🔴 |
 | 📖 Plain-words guide | [student/GUIDE.md](../student/GUIDE.md) | ✅ |
 
@@ -83,7 +84,7 @@
 | 🔍 Investigation reports | [reports/](../reports/README.md) (one folder per issue), [student/results/](../student/results/README.md), [initial investigation](../student/history/xpact-investigation-report-2026-10-13.md) | each with problem, cause (confirmed/suspected), fix, verification |
 | ⚖️ Decision log | [decision-log.md](decision-log.md) | every decision with date, reason and where it is recorded |
 | 🗓️ Work logs | [weekly notes](../student/notes/weekly/) (weeks 1-10), [docs/notes/](notes/README.md) | |
-| 🐞 Known issues | [open issues](https://github.com/andersoxie/xpact/issues), [PLAN.md, Known problems](../student/PLAN.md) | |
+| 🐞 Known issues | [open issues](https://github.com/andersoxie/xpact/issues), [2026 problems](../student/PLAN-2026.md) | |
 | 🎓 Reports for the hand-in | [ActualReport.md](../student/report/ActualReport.md), [short](../student/report/ActualReportShorter.md), [overview](Comprehensive-Overview-Summary-of-the-Project.md), [HANDOVER.md](../student/HANDOVER.md) | hand-in 27 Nov 2026 |
 | 🧊 Archive | [student/archive/](../student/archive/) (frozen to-do lists, e.g. TOOODOOO.txt) | read-only |
 

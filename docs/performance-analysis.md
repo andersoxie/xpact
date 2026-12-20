@@ -2,7 +2,12 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
-For the current local compiler comparison, see the
+Use the [2027 timing protocol](performance-parity.md) for the next Windows
+comparison. It measures the complete DLL call path. The
+[CPython workload](drop-in-verification.md#elementtree-application-workload)
+also includes file access and tree construction. Keep its timings separate.
+
+For the November compiler comparison, see the
 [13 November 2026 WSL measurements](wsl-benchmarks.md). They compare Gobo
 `26.11.12+ca6541c` with EiffelStudio 25.02 using the same parser and workload,
 with separate assertion-off/on rows and a shared-ECF control. They measure

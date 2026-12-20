@@ -3,8 +3,8 @@
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
 > ✏️ **DRAFT** written by the AI assistant on 2026-11-16. The student checks and completes it before the hand-in on 27 November 2026.
-> Repo: [andersoxie/xpact](https://github.com/andersoxie/xpact), work branch **`incremental-test`** @ `c5b7a98` (updated 2026-11-17). Setup on a new PC: [CONTINUE-HERE.md §4](CONTINUE-HERE.md#4-setup-on-a-new-pc).
-> Full report: [ActualReport.md](report/ActualReport.md) · short: [ActualReportShorter.md](report/ActualReportShorter.md) · live status: [CONTINUE-HERE.md](CONTINUE-HERE.md) · plan and history: [PLAN.md](PLAN.md) · to-do: the [open issues](https://github.com/andersoxie/xpact/issues) (summary below).
+> Repo: [andersoxie/xpact](https://github.com/andersoxie/xpact), work branch **`incremental-test`** @ `c5b7a98` (updated 2026-11-17). Setup on a new PC: [CONTINUE-HERE.md §4](CONTINUE-HERE-2026.md#4-setup-on-a-new-pc).
+> Full report: [ActualReport.md](report/ActualReport.md) · short: [ActualReportShorter.md](report/ActualReportShorter.md) · 2026 status: [CONTINUE-HERE.md](CONTINUE-HERE-2026.md) · plan and history: [PLAN.md](PLAN-2026.md) · to-do: the [open issues](https://github.com/andersoxie/xpact/issues) (summary below).
 
 > **Map of everything:** [PROJECT-KNOWLEDGE.md](../docs/PROJECT-KNOWLEDGE.md) · [overview with numbers](../docs/Comprehensive-Overview-Summary-of-the-Project.md) · [decision log](../docs/decision-log.md)
 

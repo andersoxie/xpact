@@ -2,6 +2,10 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
+Use this lane to compare implementations on a reused parser. The
+[2027 performance target](performance-parity.md) times creation,
+parsing and cleanup through the same C caller for both Windows DLLs.
+
 This lane runs the existing **catalog-100-items** workload with our parser and
 the pinned Finnian Xpact-core implementation. It targets the configuration
 previously labelled **xpact Eiffel finalized, assertions discarded**:

@@ -27,7 +27,7 @@
 | 2026-11-11 | An Eiffel exception in a DLL call returns an error code instead of ending the process | a library must never kill its caller | S | [#273](https://github.com/andersoxie/xpact/issues/273) |
 | 2026-11-10 | Semantic versions assigned afterwards (0.1.0-0.9.0) as git tags | nobody could tell which state had which fixes | S | [#265](https://github.com/andersoxie/xpact/issues/265), [CHANGELOG.md](../CHANGELOG.md) |
 | 2026-11-10 | Website upload limit raised to 10 MB (parser limit) | the 1 MB site limit refused documents the parser accepts | S | [#267](https://github.com/andersoxie/xpact/issues/267) |
-| 2026-11-08 | Work branch moves to `incremental-test`; `student-Mass` contained in it and deleted | one branch shared with the supervisor | S+SV | [CONTINUE-HERE.md §1](../student/CONTINUE-HERE.md) |
+| 2026-11-08 | Work branch moves to `incremental-test`; `student-Mass` contained in it and deleted | one branch shared with the supervisor | S+SV | [2026 branch record](../student/CONTINUE-HERE-2026.md#1-branches) |
 | 2026-11-03 | Jenkins dropped; issues are closed after local verification | Jenkins results could not be relied on and blocked work | S+SV | #262, #130 (closed as not planned), #277 |
 | 2026-11-02 | Website hosting, HTTPS and domain belong to the supervisor | the server is the supervisor's | SV | [#210](https://github.com/andersoxie/xpact/issues/210) |
 | 2026-10-27 | Run all 2,585 W3C cases, no skips (Option A) | skipped cases hid 7 parser bugs | S+SV | [#146](https://github.com/andersoxie/xpact/issues/146) |

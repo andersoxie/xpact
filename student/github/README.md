@@ -2,6 +2,13 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
+The [2027 plan](../PLAN.md) has [14 proposed Friday milestones](milestones-2027.json)
+from 15 January to 16 April. They are local planning data. The existing
+`setup-github.ps1` reads `milestones.json` and the **2026** issue drafts.
+It will not create the new schedule. Keep the old titles for those drafts.
+
+## 2026 tracker history
+
 **Scope reviewed 13 November 2026:** this page records the student workflow and
 the GitHub state checked in October. Issue, draft, board and branch-status rows
 below are historical observations, not a fresh tracker check. Before running

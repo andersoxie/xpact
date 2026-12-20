@@ -127,14 +127,16 @@ Windows-only Phase 1 closeout:
 
 Beyond the Windows native package:
 
-- Further performance work extends the existing slices and lazy `STRING_8`
-  materialization, investigates string-pool recycling and native byte-buffer
-  parsing, and leaves SCOOP pipeline parallelism as a later option.
+- The [14-week roadmap](Xpact-future-plan.md) prioritizes the
+  [Windows DLL comparison](performance-parity.md). Profile single-threaded
+  parsing before choosing a change to copying, scanning or callback costs.
+  Measure parallel experiments separately.
 - Eiffel-backed Linux/WSL `libxpact.so` packaging and native ABI benchmark parity
   remain future work; direct Eiffel parser benchmarks already run under WSL.
 - Remaining red libexpat parity gaps are tracked in `adapters/libexpat/parity.tsv`.
-- Drop-in replacement verification in public applications is tracked in
-  `docs/drop-in-verification.md`.
+- The [CPython fork](drop-in-verification.md#cpython-replacement-plan) will
+  test the DLL under a real user of Expat. The earlier module trial left
+  accelerator coverage and XML test failures unresolved.
 - Design reading guidance and BON views are tracked in
   `docs/article-reading-guide.md`, `docs/design-overview.md`, and `docs/bon/`.
 

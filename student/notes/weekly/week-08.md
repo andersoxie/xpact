@@ -54,7 +54,7 @@
 ## Next
 - [x] Merge `incremental-test` into `main`: `main` contains all of `incremental-test` (checked 2026-11-11).
 - [x] Website: [#227](https://github.com/andersoxie/xpact/issues/227) memory-cap test and load test (2026-11-10).
-- [x] Website checked and fixed (2026-11-11): Lighthouse accessibility 89-91 → 100, speed 87-94 → 98-100, ZAP 2 medium → 0, W3C HTML 0/0, 27/27 backend tests; Docker checklist passes. PRs #282, #285, #287, #288 ([PLAN](../../PLAN.md#-website-quality-check-2026-11-11)).
+- [x] Website checked and fixed (2026-11-11): Lighthouse accessibility 89-91 → 100, speed 87-94 → 98-100, ZAP 2 medium → 0, W3C HTML 0/0, 27/27 backend tests; Docker checklist passes. PRs #282, #285, #287, #288 ([PLAN](../../PLAN-2026.md#-website-quality-check-2026-11-11)).
 - [x] ✅ Website review findings 1-2 (#295, #297) and worker with no privileges at Low integrity (#299), 2026-11-11. HTTPS and deployment: the supervisor.
 - [x] ✅ DLL: #273 exception → error code, #274 safe from several threads (2026-11-11); parallel parsing → question #304.
 - [x] ✅ #211 rechecked (code 43 ✅, ~1.5 s 🟡); found #293. Tooling: #302, #306, #308.

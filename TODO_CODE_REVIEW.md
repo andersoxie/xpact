@@ -28,8 +28,10 @@ record the revisions and scenarios actually verified.
 Use the [project overview](README.md), [native compatibility status](docs/libexpat-api-compatibility.md)
 and [drop-in verification](docs/drop-in-verification.md) for the active scope.
 Related task IDs A–H are retained in the [student introduction](docs/xpact-student-introduction.md),
-with the student's progress recorded in [the plan](student/PLAN.md) and
-[fix reports](reports/README.md).
+with earlier progress recorded in the [2026 plan](student/PLAN-2026.md) and
+[fix reports](reports/README.md). The [2027 schedule](student/PLAN.md) prioritizes
+reliable measurements (B06–B07, G06–G10), profiled work on the native path
+(E03, E05, E07) and a [CPython fork](docs/drop-in-verification.md) (H03).
 Unmentioned July items remain historical investigation requests, not newly
 confirmed defects or completed work.
 
