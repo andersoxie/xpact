@@ -2,6 +2,11 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
+For the 2027 follow-up, see the [native performance target](../performance-parity.md)
+and [weekly plan](../../student/PLAN.md). The timings below compare historical
+xpact revisions. A speedup over an earlier xpact build does not establish
+parity with native libexpat.
+
 Working notes from the 2026-11-03/04 sessions that made XPact faster. Each fix has its own issue,
 PR and report; the notes record the order of the work, the traps, and how to repeat the checks.
 
@@ -52,7 +57,7 @@ PR and report; the notes record the order of the work, the traps, and how to rep
 | 🔴 | **Pre-existing** heap corruption under GC stress and load (`test_deep_nested_attribute_entity`) | [#20](https://github.com/CodTanium/mass-xpact/issues/20) | | | [0020](../../reports/mass-xpact-issue-0020/report.md) |
 | ✅ | Assertions DLL crash on `ibm68n03.xml` (default handler only): name checked before `is_predefined_entity` | [#3](https://github.com/CodTanium/mass-xpact/issues/3) | [#25](https://github.com/CodTanium/mass-xpact/pull/25) | assertions DLL no longer dies | [0003](../../reports/mass-xpact-issue-0003/report.md) |
 
-All reports are also listed in [`reports/README.md`](../../reports/README.md#speed-work-codtaniummass-xpact-2026-110304).
+All reports are also listed in [`reports/README.md`](../../reports/README.md#speed-work-codtaniummass-xpact-2026-11-0304).
 Raw Test 2 outputs of every build (TSV + summary per run) are in [`reports/issue-0165/tools/logs/`](../../reports/issue-0165/tools/logs/).
 
 ### Merge order

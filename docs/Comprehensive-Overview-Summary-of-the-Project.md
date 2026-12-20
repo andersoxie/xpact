@@ -5,7 +5,7 @@
 > **Period:** September to November 2026 (commits 14 Oct to 16 Nov 2026) · **Branch:** `incremental-test` @ `295ce61` · **Repository:** [andersoxie/xpact](https://github.com/andersoxie/xpact)
 > **Map of everything:** [PROJECT-KNOWLEDGE.md](PROJECT-KNOWLEDGE.md) · [decision log](decision-log.md)
 > **Web version with charts:** https://claude.ai/artifact/81LoL9FT7bobHBN5Ps98cu (private until shared) · Part 1 report copy: [student/report/internship-part1-report.md](../student/report/internship-part1-report.md)
-> **Part 2:** resumes in a few weeks. Start with [CONTINUE-HERE.md](../student/CONTINUE-HERE.md) and [section 9](#9-plan-for-part-2) of this report.
+> The [2027 plan](../student/PLAN.md) starts on 11 January. Begin with the [setup checklist](../student/CONTINUE-HERE.md).
 
 **Legend:** ✅ done and verified · 🟡 partly done or waiting on someone · 🔴 open problem · ⏸ put aside by decision · ☐ not yet checked
 
@@ -262,6 +262,10 @@ What a company would expect from an XML parser it ships in its products, and whe
 
 ## 9. Plan for part 2
 
+The [January–April 2027 roadmap](Xpact-future-plan.md) prioritizes native
+libexpat performance and CPython integration. The table below preserves the
+earlier 2026 proposal.
+
 | Priority | Work | Why first |
 |---|---|---|
 | 1 | Supervisor decisions in one batch (#304, #293, #211, #171, #13, licence, deployment) | several fixes wait for these answers |
@@ -278,7 +282,7 @@ What a company would expect from an XML parser it ships in its products, and whe
 | What | Where |
 |---|---|
 | Live status | [CONTINUE-HERE.md](../student/CONTINUE-HERE.md) |
-| Plan and history | [PLAN.md](../student/PLAN.md) |
+| Plan and history | [2027 schedule](../student/PLAN.md) and [2026 plan](../student/PLAN-2026.md) |
 | Main hand-in report | [ActualReport.md](../student/report/ActualReport.md) |
 | All reports (one folder per issue) | [reports/README.md](../reports/README.md) |
 | Weekly notes | [student/notes/weekly/](../student/notes/weekly/) |

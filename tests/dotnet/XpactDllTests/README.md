@@ -14,6 +14,12 @@ W3C core lane calls the Eiffel parser directly; separate W3C DLL checkers
 also exist; see [the W3C lane descriptions](../../../docs/w3c-xml-conformance.md).
 The C# harness loads native DLLs; it is not a managed Eiffel parser build.
 
+For the [2027 verification matrix](../../../docs/test-matrix.md), retain the
+production, assertion and libexpat results separately. Record the loaded path
+and SHA-256 for each library. A matching verdict can still hide differences
+in callback order, text boundaries or error positions that affect
+[CPython](../../../docs/drop-in-verification.md).
+
 ## What it tests
 
 | Group | Task | Inputs | Expected |

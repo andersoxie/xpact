@@ -6,6 +6,13 @@ The first native-library package is intentionally Windows x64 only. It ships
 the Eiffel-backed `xpact.dll`, the assertion-enabled `xpact_assertions.dll`,
 and their MSVC import libraries, not the bridge-only placeholder DLL/SO build.
 
+The [2027 roadmap](Xpact-future-plan.md) evaluates this package against
+native libexpat and a CPython fork. When packaging already tested DLLs,
+use `package_windows_release.ps1 -SkipBuild` and compare the extracted
+DLLs' SHA-256 hashes with the [measurement record](performance-parity.md).
+The [application and release criteria](drop-in-verification.md#compatibility-levels)
+require separate evidence.
+
 ## Scope
 
 - Platform: Windows x64.

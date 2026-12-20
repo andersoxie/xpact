@@ -3,7 +3,13 @@
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
 XPact uses [semantic versions](https://semver.org): `MAJOR.MINOR.PATCH`.
-Everything before **1.0.0** is a pre-release: the open blockers (thread safety, the 10 MB input limit) are not fixed yet.
+Everything before **1.0.0** is a pre-release. The Windows EiffelStudio DLL
+serializes calls from separate threads. The [native input limit and API gaps](docs/libexpat-api-compatibility.md)
+still apply.
+
+The [January–April 2027 roadmap](docs/Xpact-future-plan.md) sets performance
+and CPython integration targets. The version history below records earlier
+builds. This planning update leaves [VERSION](VERSION) unchanged.
 
 The versions up to 0.9.0 were assigned **afterwards** (2026-11-10) to commits that already existed, so every earlier state has a name. Each version is a git tag (`v0.9.0` …) on that commit.
 

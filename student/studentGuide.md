@@ -27,10 +27,10 @@
 
 | Step | Read | Why | Time |
 |:---:|---|---|---|
-| 1 | [docs/xpact-student-introduction.md](../docs/xpact-student-introduction.md) | the assignment, the ten-week plan, the words (chunks, assertions, ABI) | 1 h |
+| 1 | [docs/xpact-student-introduction.md](../docs/xpact-student-introduction.md) | the assignment, the [14-week plan](PLAN.md), the words (chunks, assertions, ABI) | 1 h |
 | 2 | [The article](https://www.eiffel.org/blog/Finnian%20Reilly/2026/05/finding-billion-user-project-eiffel-how-dbc-catches-security-flaws-rust-misses), then [docs/article-reading-guide.md](../docs/article-reading-guide.md) | why the project exists and how the repo maps to the article | 45 min |
 | 3 | [student/GUIDE.md](GUIDE.md) | the whole project in plain words: builds, scripts, how to do one piece of work | 1 h |
-| 4 | [student/CONTINUE-HERE.md](CONTINUE-HERE.md) | **the live state**: branches, what is done, what is next, setup on a new PC | 15 min |
+| 4 | [student/CONTINUE-HERE.md](CONTINUE-HERE.md) | the 2027 setup checklist and previous evidence | 15 min |
 | 5 | [student/HANDOVER.md](HANDOVER.md) | open work, known traps, review comments from the last student | 20 min |
 | 6 | [docs/PROJECT-KNOWLEDGE.md](../docs/PROJECT-KNOWLEDGE.md) | the map of every doc; use it to look things up later, not to read it all | 10 min |
 | 7 | [reports/four-way-2026-11-23/REPORT.md](../reports/four-way-2026-11-23/REPORT.md) | the latest full results: xpact vs libexpat vs Gobo vs Xpact-core | 20 min |
@@ -40,10 +40,10 @@
 
 ## 3. Your first week
 
-- [ ] **Day 1:** read steps 1–4 above. Install the tools in [CONTINUE-HERE.md §4](CONTINUE-HERE.md#4-setup-on-a-new-pc) and [TEST-SUITES.md §3](../reports/four-way-2026-11-23/TEST-SUITES.md#3-what-you-need-installed-once).
-- [ ] **Day 2:** build once and run the quick checks: `.\scripts\build_native_eiffel.ps1`, then `.\scripts\run_dual_w3c.ps1` and `.\scripts\run_dual_regression.ps1`. Compare your numbers with the report.
-- [ ] **Day 3:** run everything once: `.\benchmarks\four_way\run_four_way.ps1 -SkipLinux` (about 20 min). This is your **baseline**; keep its folder.
-- [ ] **Day 4–5:** read steps 5–8, pick one open issue with your supervisor, and start on it the way §4 says.
+- [ ] **Day 1:** read steps 1–4 above. Install the tools in [the platform guide](../docs/platform-builds.md) and [TEST-SUITES.md §3](../reports/four-way-2026-11-23/TEST-SUITES.md#3-what-you-need-installed-once).
+- [ ] **Day 2** — Build both xpact DLL tiers and native libexpat with the [timing guide](../docs/performance-parity.md). Save the hashes and smoke-test results.
+- [ ] **Day 3** — Pin the [CPython fork and stock checkout](../docs/drop-in-verification.md#cpython-replacement-plan). Check the stock XML imports.
+- [ ] **Days 4–5** — Review the earlier experiments in steps 5–8, prepare the build manifest and agree on the week 2 baseline cases.
 
 ## 4. How to work (every time)
 

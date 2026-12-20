@@ -1,0 +1,72 @@
+[
+  {
+    "title": "2027 Week 1 - Pin the builds",
+    "due_on": "2027-01-15",
+    "description": "Identify the reference DLL and stock CPython."
+  },
+  {
+    "title": "2027 Week 2 - Establish baselines",
+    "due_on": "2027-01-22",
+    "description": "Save timings, inputs and stock XML test results."
+  },
+  {
+    "title": "2027 Week 3 - Switch the parser",
+    "due_on": "2027-01-29",
+    "description": "Verify the DLL and the C accelerator in the fork."
+  },
+  {
+    "title": "2027 Week 4 - Map the gaps",
+    "due_on": "2027-02-05",
+    "description": "Reproduce failures and rank parser costs."
+  },
+  {
+    "title": "2027 Week 5 - Reduce repeated work",
+    "due_on": "2027-02-12",
+    "description": "Check one change against its original build."
+  },
+  {
+    "title": "2027 Week 6 - Check streaming",
+    "due_on": "2027-02-19",
+    "description": "Test chunk boundaries and parser reuse."
+  },
+  {
+    "title": "2027 Week 7 - Review progress",
+    "due_on": "2027-02-26",
+    "description": "Compare both tracks against week 2."
+  },
+  {
+    "title": "2027 Week 8 - Reduce callback cost",
+    "due_on": "2027-03-05",
+    "description": "Verify ownership, callbacks and cleanup."
+  },
+  {
+    "title": "2027 Week 9 - Run a real import",
+    "due_on": "2027-03-12",
+    "description": "Compare ordered records, time and memory."
+  },
+  {
+    "title": "2027 Week 10 - Automate checks",
+    "due_on": "2027-03-19",
+    "description": "Make wrong libraries and failures visible."
+  },
+  {
+    "title": "2027 Week 11 - Stress the candidate",
+    "due_on": "2027-03-26",
+    "description": "Run the full matrix and lifecycle tests."
+  },
+  {
+    "title": "2027 Week 12 - Freeze and measure",
+    "due_on": "2027-04-02",
+    "description": "Collect the first independent timing session."
+  },
+  {
+    "title": "2027 Week 13 - Reproduce results",
+    "due_on": "2027-04-09",
+    "description": "Repeat measurements and verify a clean rebuild."
+  },
+  {
+    "title": "2027 Week 14 - Demonstrate and hand over",
+    "due_on": "2027-04-16",
+    "description": "Publish the evidence and separate conclusions."
+  }
+]

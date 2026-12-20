@@ -2,6 +2,14 @@
 
 > 🌐 **XPact online:** [xpact.bsharp.se](https://xpact.bsharp.se/) · free [online XML validator](https://xpact.bsharp.se/validator/) · [docs](https://xpact.bsharp.se/docs/) · [W3C conformance and benchmarks](https://xpact.bsharp.se/benchmarks/) <!-- xpact-site-banner -->
 
+For the [2027 project](PLAN.md), keep the xpact work and the CPython fork
+on separate branches in their respective repositories. Preserve the stock
+CPython commit. Record the exact fork patch, the corresponding xpact revision
+and library hashes in each integration report. Test rollback from a clean build.
+Keep one logical change per commit.
+
+## 2026 student branch workflow
+
 **Scope reviewed 13 November 2026:** this is the student assignment's workflow,
 now based on `incremental-test`; the older examples retain their recorded branch
 names. Unrelated authorized work follows its own agreed target and repository

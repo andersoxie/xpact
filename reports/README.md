@@ -1,5 +1,9 @@
 # Reports
 
+For the [2027 plan](../student/PLAN.md), keep each change with its verification
+and rollback instructions. Store independent timing runs and stock-versus-fork
+measurements in the [student results index](../student/results/README.md).
+
 Every fix on `student-Mass` has one folder here, named after its GitHub issue
 and padded to four digits so the folders sort by number. Each folder holds
 `report.md` (cause, change, `## Verification`, how to revert) and the logs and
@@ -33,7 +37,7 @@ historical issue and Jenkins states are not live tracker queries.
 > closed with that run as evidence.
 >
 > The historical problem list is retained in
-> [`student/PLAN.md`, Known problems](../student/PLAN.md#-known-problems-living-list).
+> [2026 plan, known problems](../student/PLAN-2026.md#-known-problems-living-list).
 > Test results that are not a fix are in [`student/results/`](../student/results/README.md).
 
 ## Speed work (CodTanium/mass-xpact, 2026-11-03/04)
