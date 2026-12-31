@@ -15,16 +15,17 @@
 | **1,974 / 1,974** | **1,910 / 1,974** | **870,295** inputs | **79,717** inputs | **3.4–34× faster** |
 | every case right | 64 wrong (32 bad docs accepted) | 0 crashes | 0 crashes | than Gobo XML |
 
-xpact is better on correctness, attack resistance, streaming and speed. Gobo is better on one thing: it has no size limits, so it accepts very large or very deep documents that xpact deliberately rejects (⏸️ [paused by the student](#️-paused-by-the-student)).
+xpact leads on the project W3C runner, canonical output, streaming and speed. Gobo matches more core verdicts in the separate AlotOfTests DLL comparison and accepts very large or deep documents that xpact deliberately rejects (⏸️ [paused by the student](#️-paused-by-the-student)).
 
 | # | Test | 🟢 xpact | 🟠 Gobo XML | Better |
 |---|---|---:|---:|:---:|
 | 1 | Project W3C runner, core (1,974) | ✅ 1,974 | ❌ 1,910 · 64 wrong | 🟢 xpact |
 | 1b | W3C legacy names, editions 1–4 (309) | ✅ 309 | ❌ 9 · 300 wrong | 🟢 xpact |
+| 1c | [AlotOfTests core verdicts](results.md) (1,974) | 1,654 via DLL | 1,910 | 🟠 Gobo |
 | 2 | W3C canonical output (432) | 375 exact | 319 exact | 🟢 xpact |
 | 3 | Fuzzing, 10 min | 99.996 % = Expat | 97.6 % = Expat | 🟢 xpact |
-| 4 | Differential vs Expat, 10 min | 99.995 % = Expat | ⏳ running | ⏳ |
-| 5 | Encodings (146) | 3 cases differ | ❌ UTF-16 + declaration | 🟢 xpact |
+| 4 | Differential vs Expat, 10 min | 99.995 % = Expat | No November result | [December rerun](#december-verification) |
+| 5 | Encodings (146) | 144 correct | 142 correct, 3 unsupported | 🟢 xpact |
 | 6 | libxml2 corpus (1,417 files) | 1,412 = Expat | 1,398 = Expat | 🟢 xpact |
 | 7 | Security attacks | ✅ all rejected fast | ❌ 2 hang, 1 exception | 🟢 xpact |
 | 8 | Huge / deep documents | ⏸️ rejected (limits) | ✅ accepted | 🟠 Gobo |
@@ -75,15 +76,15 @@ xpact is better on correctness, attack resistance, streaming and speed. Gobo is 
 <details>
 <summary><b>1 · Project W3C runner (all 2,585 cases)</b> · 🟢 xpact</summary>
 
-The project's own runner, `scripts/run_w3c_conformance.py --all-cases`, XML 1.0 5th-edition profile. Each case is a fresh process. Raw files: [w3c/](w3c/), [w3c-nouf/](w3c-nouf/).
+The [project runner](../../scripts/run_w3c_conformance.py) ran all **2,585 cases** in fresh processes with zero errors and zero skips. Of 2,283 required verdicts, **xpact matched 2,283 and strict Gobo matched 1,919**. Both completed the other 302 cases, where either verdict was allowed. See the [summary](w3c/summary.md), [per-case results](w3c/results.tsv) and [run without the Unicode filter](w3c-nouf/summary.md).
 
-| Engine | core | legacy-names | optional-error | xml-1.1 |
+| Engine | Core verdicts | Legacy-name verdicts | Optional errors (no crash) | XML 1.1 (no crash) |
 |---|---:|---:|---:|---:|
 | 🟢 xpact | ✅ 1,974 / 0 | ✅ 309 / 0 | 28 / 0 | 274 / 0 |
 | 🟠 Gobo (strict) | 1,910 / ❌ 64 | 9 / ❌ 300 | 28 / 0 | 274 / 0 |
 | 🟠 Gobo, no Unicode filter | 1,863 / ❌ 111 | 7 / ❌ 302 | 28 / 0 | 274 / 0 |
 
-pass / fail. "Strict" uses Gobo's namespace resolver, Unicode validation filter, end-tag checker and stop-on-error filter. It's Gobo's best setup: without the Unicode filter it gets worse.
+Cells show passes / failures. Strict Gobo uses the namespace resolver, Unicode validation filter, end-tag checker and stop-on-error filter. Its adapter ignores `--legacy-names`, so the 300 legacy failures measure how its default rules differ from XML 1.0 editions 1–4.
 
 **Gobo's 64 core failures**
 
@@ -125,7 +126,7 @@ Fuzzing mutates W3C documents (bit flips, inserted tokens, splices). The differe
 | Fuzzing | 🟢 xpact | 870,295 | ✅ 99.996 % | 9 | ✅ 0 |
 | Fuzzing | 🟠 Gobo | 79,717 | 97.6 % | ❌ 1,692 | ✅ 0 |
 | Differential | 🟢 xpact | 1,039,865 | ✅ 99.995 % | 3 | ✅ 0 |
-| Differential | 🟠 Gobo | ⏳ running | | | |
+| Differential | 🟠 Gobo | [Exit 127](console/summary.txt) | No saved result | — | — |
 
 > "Accept" is the final verdict: the parser read the whole document and reported it as well-formed. Gobo's parser takes the whole document in one call, so nothing later can change it.
 </details>
@@ -139,7 +140,7 @@ UTF-8 sequences in every position, UTF-16 with and without BOM and declaration, 
 |---|---|---|---|
 | `utf16le-decl-utf16le` | ACCEPT | ✅ ACCEPT | ❌ REJECT: unsupported character encoding |
 | `bom-utf8-decl-utf16` | REJECT | ❌ ACCEPT | ✅ REJECT |
-| `create-*` (4 cases) | caller sets encoding | ✅ supported | ❌ no such API |
+| `create-*` (3 cases) | caller sets encoding | 2 correct verdicts | ❌ no such API |
 
 Every other case gets the same verdict from both engines. `bom-utf8-decl-utf16` is a small xpact difference from Expat (already known).
 </details>
@@ -249,6 +250,61 @@ Console logs of every step: [console/](console/).
 
 - ✅ Issue [#442](https://github.com/andersoxie/xpact/issues/442) created
 - ✅ W3C runner, W3C output, fuzzing, encodings, libxml2, security, large files, speed
-- ⏳ Gobo differential: running (row 4 is updated when it finishes)
+- [December verification](#december-verification) covers the W3C rerun and the separate differential comparison.
 - ⏸️ [#293](https://github.com/andersoxie/xpact/issues/293) entity depth and the 10 MB limit: paused (by student)
 </details>
+
+## December verification
+
+On 31 December 2026 both engines reproduced **every W3C verdict from the project runner**, including the 302 cases per engine scored only for completion. The check verified the SHA-256 of the W3C 20130923 archive and compared all 5,170 rows by case ID, lane, expectation, verdict, status and exit code.
+
+The separate AlotOfTests rerun also matched the saved results for both parsers on all 2,585 verdicts, 432 canonical output comparisons and 146 encoding verdicts.
+
+The November Gobo differential job [exited 127](console/summary.txt) without saving a score. The follow-up used fresh Windows builds with MSVC and assertions off. The available tools differed from November's, so the two runs are reported separately.
+
+| Component | 31 December build | SHA-256 prefix |
+|---|---|---|
+| xpact `dd75cb8` | EiffelStudio 25.02, Production DLL and finalized benchmark | `6AB08BF5` and `41357399` |
+| Strict `XM_EIFFEL_PARSER` | Gobo 26.11.12+ca6541c, `gec --finalize --gc=boehm` | `7DDA31E6` |
+| Differential reference | Python 3.14.0, pyexpat 2.7.3 | — |
+
+**Differential against Expat, 10 minutes per engine, seed 1.** Both runs started together and finished without crashes, timeouts or exceptions. The fixed time budget produced different sample sizes. Agreement measures compatibility with this Expat version.
+
+| Engine | Generated documents | Same verdict as Expat | Accepted only by engine | Accepted only by Expat | Different events when both accepted |
+|---|---:|---:|---:|---:|---:|
+| xpact | 689,219 | 688,789 (99.938%) | 3 | 427 | 0/392,298 |
+| Gobo XML | 66,781 | 65,335 (97.835%) | 1,050 | 396 | 14,450/37,805 |
+
+Expat reported `entity declared in parameter entity` on all 1,050 inputs accepted only by Gobo XML. For 394 of the 427 inputs accepted only by Expat in the xpact run, xpact reported `XML declaration not well-formed`.
+
+## Reproduce the comparison
+
+Run from the repository root in PowerShell with the fresh binaries laid out as in [run_all.sh](run_all.sh) and [build_engine.ps1](build_engine.ps1). The project runner requires an entity engine for each parser. Gobo's executable handles both roles. Use a separate output directory to preserve the original evidence.
+
+```powershell
+$build = Resolve-Path build/gobo-xml-cmp
+$gx = "$build/engine/gx_engine.exe"
+$xp = "$build/es-bench/EIFGENs/xpact_benchmarks/F_code/xpact_benchmarks.exe"
+$xe = "$build/w3c-xpact/xpact_w3c_case.exe"
+python scripts/run_w3c_conformance.py --all-cases --jobs 12 --output-dir "$build/w3c-check" `
+    --engine "xpact=$xp" --entity-engine "xpact=$xe" `
+    --engine "gobo=$gx" --entity-engine "gobo=$gx"
+```
+
+The [November run](console/w3c.txt) returned 1 for the 364 Gobo verdict failures. Check `summary.md` for errors and skips and `results.tsv` for individual differences. The December check used those 364 cases as the runner's `--known-failures` baseline, then compared each verdict separately.
+
+For the differential test, copy [harness/](harness/) and [04-differential-vs-expat/diff.py](04-differential-vs-expat/diff.py) under `build/gobo-xml-cmp/`, keeping their relative layout. Run the following in two PowerShell sessions, one with `XP_ENGINE=xpact` and one with `XP_ENGINE=gobo`. The two shrink settings limit only the work on examples after the timed run.
+
+```powershell
+$build = Resolve-Path build/gobo-xml-cmp
+$env:XP_ENGINE = 'xpact'  # Use 'gobo' in the second session
+$env:GOBO_XML_EXE = "$build/engine/gx_engine.exe"
+$env:XP_CONTENT_ONLY = '1'
+$env:PYTHONHASHSEED = '1'
+$env:DIFF_SHRINK_GROUPS = '3'
+$env:DIFF_SHRINK_BUDGET = '100'
+python "$build/04-differential-vs-expat/diff.py" --seconds 600 --seed 1 `
+    --dll "$build/es-dll/xpact.dll" --tag $env:XP_ENGINE
+```
+
+In `04-differential-vs-expat/logs/diff-<tag>-seed1.json`, the [harness](harness/pool.py) labels the tested side `xpact` even for Gobo. Use the filename to identify the engine.

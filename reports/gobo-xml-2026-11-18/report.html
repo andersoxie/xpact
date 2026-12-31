@@ -73,7 +73,7 @@ section { display: grid; gap: 14px; }
 
 <div class="wrap">
 <header>
-  <span class="eyebrow">XPact · Issue #442 · 18 Nov 2026 · local results, not committed</span>
+  <span class="eyebrow">XPact · Issue #442 · 18 Nov 2026</span>
   <h1><span class="xp">xpact</span> vs <span class="gb">Gobo XML</span></h1>
   <p class="lead">xpact against Gobo's own pure-Eiffel XML parser (<code>XM_EIFFEL_PARSER</code>), on every test suite we have. Expat 2.8.5 is the reference where the XML spec gives no answer.</p>
   <div class="tags">
@@ -93,17 +93,18 @@ section { display: grid; gap: 14px; }
     <div class="tile xpt"><span class="eyebrow">Fuzzing, 10 min</span><span class="big xp">870,295</span><span class="sub">xpact inputs, 0 crashes</span></div>
     <div class="tile gbt"><span class="eyebrow">Fuzzing, 10 min</span><span class="big gb">79,717</span><span class="sub">Gobo inputs, 0 crashes</span></div>
   </div>
-  <p>xpact is better on correctness, attack resistance, streaming and speed. Gobo is better on one thing: it has no size limits, so it accepts very large or very deep documents that xpact deliberately rejects.</p>
+  <p>xpact leads on the project W3C runner, canonical output, streaming and speed. Gobo matches more core verdicts in the separate AlotOfTests DLL comparison and accepts very large or deep documents that xpact deliberately rejects.</p>
 
   <div class="tbl"><table>
     <thead><tr><th>#</th><th>Test</th><th>xpact</th><th>Gobo XML</th><th>Better</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>Project W3C runner, core (1,974)</td><td class="n ok">1,974 ✓</td><td class="n no">1,910 · 64 ✗</td><td><span class="chip win-xp">xpact</span></td></tr>
       <tr><td>1b</td><td>W3C legacy names, editions 1–4 (309)</td><td class="n ok">309 ✓</td><td class="n no">9 · 300 ✗</td><td><span class="chip win-xp">xpact</span></td></tr>
+      <tr><td>1c</td><td><a href="results.md">AlotOfTests core verdicts</a> (1,974)</td><td class="n">1,654 via DLL</td><td class="n">1,910</td><td><span class="chip win-gb">Gobo</span></td></tr>
       <tr><td>2</td><td>W3C canonical output (432)</td><td class="n">375 exact</td><td class="n">319 exact</td><td><span class="chip win-xp">xpact</span></td></tr>
       <tr><td>3</td><td>Fuzzing, 10 min</td><td class="n">99.996 % = Expat</td><td class="n">97.6 % = Expat</td><td><span class="chip win-xp">xpact</span></td></tr>
-      <tr><td>4</td><td>Differential vs Expat, 10 min</td><td class="n">99.995 % = Expat</td><td class="n">running</td><td><span class="chip run">running</span></td></tr>
-      <tr><td>5</td><td>Encodings (146)</td><td class="n">3 cases differ</td><td class="n">UTF-16 + decl ✗</td><td><span class="chip win-xp">xpact</span></td></tr>
+      <tr><td>4</td><td>Differential vs Expat, 10 min</td><td class="n">99.995 % = Expat</td><td class="n">No November result</td><td><a href="README.md#december-verification">December rerun</a></td></tr>
+      <tr><td>5</td><td>Encodings (146)</td><td class="n">144 correct</td><td class="n">142 correct, 3 unsupported</td><td><span class="chip win-xp">xpact</span></td></tr>
       <tr><td>6</td><td>libxml2 corpus (1,417 files)</td><td class="n">1,412 = Expat</td><td class="n">1,398 = Expat</td><td><span class="chip win-xp">xpact</span></td></tr>
       <tr><td>7</td><td>Security attacks</td><td class="n ok">all rejected fast</td><td class="n no">2 hang, 1 exception</td><td><span class="chip win-xp">xpact</span></td></tr>
       <tr><td>8</td><td>Huge / deep documents</td><td class="n wa">rejected (limits)</td><td class="n ok">accepted</td><td><span class="chip win-gb">Gobo</span></td></tr>
@@ -150,16 +151,16 @@ section { display: grid; gap: 14px; }
   <details>
     <summary><h3>1 · Project W3C runner (all 2,585 cases)</h3><span class="chip win-xp">xpact</span></summary>
     <div class="body">
-      <p>The project's own runner, <code>scripts/run_w3c_conformance.py --all-cases</code>, XML 1.0 5th-edition profile. Each case is a fresh process.</p>
+      <p>The <a href="README.md#reproduce-the-comparison">project runner</a> ran all 2,585 cases in fresh processes with zero errors and zero skips. Of 2,283 required verdicts, <strong>xpact matched 2,283 and strict Gobo matched 1,919</strong>. Both completed the other 302 cases, where either verdict was allowed. See the <a href="w3c/summary.md">summary</a> and <a href="w3c/results.tsv">per-case results</a>.</p>
       <div class="tbl"><table>
-        <thead><tr><th>Engine</th><th>core</th><th>legacy-names</th><th>optional-error</th><th>xml-1.1</th></tr></thead>
+        <thead><tr><th>Engine</th><th>Core verdicts</th><th>Legacy-name verdicts</th><th>Optional errors (no crash)</th><th>XML 1.1 (no crash)</th></tr></thead>
         <tbody>
           <tr><td class="xp">xpact</td><td class="n ok">1,974 / 0</td><td class="n ok">309 / 0</td><td class="n">28 / 0</td><td class="n">274 / 0</td></tr>
           <tr><td class="gb">Gobo (strict)</td><td class="n">1,910 / <span class="no">64</span></td><td class="n">9 / <span class="no">300</span></td><td class="n">28 / 0</td><td class="n">274 / 0</td></tr>
           <tr><td class="gb">Gobo, no Unicode filter</td><td class="n">1,863 / <span class="no">111</span></td><td class="n">7 / <span class="no">302</span></td><td class="n">28 / 0</td><td class="n">274 / 0</td></tr>
         </tbody>
       </table></div>
-      <p class="note">pass / fail. "Strict" uses Gobo's namespace resolver, Unicode validation filter, end-tag checker and stop-on-error filter. It's Gobo's best setup: without the Unicode filter it gets worse.</p>
+      <p class="note">Cells show passes / failures. Strict Gobo uses the namespace resolver, Unicode validation filter, end-tag checker and stop-on-error filter. Its adapter ignores <code>--legacy-names</code>, so the 300 legacy failures measure how its default rules differ from XML 1.0 editions 1–4.</p>
       <h3>Gobo's 64 core failures</h3>
       <div class="tbl"><table>
         <thead><tr><th>Group</th><th>Cases</th><th>Examples</th></tr></thead>
@@ -202,7 +203,7 @@ section { display: grid; gap: 14px; }
           <tr><td>Fuzzing</td><td class="xp">xpact</td><td class="n">870,295</td><td class="n ok">99.996 %</td><td class="n">9</td><td class="n ok">0</td></tr>
           <tr><td>Fuzzing</td><td class="gb">Gobo</td><td class="n">79,717</td><td class="n">97.6 %</td><td class="n no">1,692</td><td class="n ok">0</td></tr>
           <tr><td>Differential</td><td class="xp">xpact</td><td class="n">1,039,865</td><td class="n ok">99.995 %</td><td class="n">3</td><td class="n ok">0</td></tr>
-          <tr><td>Differential</td><td class="gb">Gobo</td><td class="n" colspan="4"><span class="chip run">running</span></td></tr>
+          <tr><td>Differential</td><td class="gb">Gobo</td><td class="n" colspan="4"><a href="console/summary.txt">Exit 127</a> · No saved result</td></tr>
         </tbody>
       </table></div>
       <p class="note">"Accept" is the final verdict: the parser read the whole document and reported it as well-formed. Gobo's parser takes the whole document in one call, so nothing later can change it.</p>
@@ -218,7 +219,7 @@ section { display: grid; gap: 14px; }
         <tbody>
           <tr><td class="mono">utf16le-decl-utf16le</td><td>ACCEPT</td><td class="ok">ACCEPT</td><td class="no">REJECT: unsupported character encoding</td></tr>
           <tr><td class="mono">bom-utf8-decl-utf16</td><td>REJECT</td><td class="no">ACCEPT</td><td class="ok">REJECT</td></tr>
-          <tr><td class="mono">create-* (4 cases)</td><td>caller sets encoding</td><td class="ok">supported</td><td class="no">no such API</td></tr>
+          <tr><td class="mono">create-* (3 cases)</td><td>caller sets encoding</td><td>2 correct verdicts</td><td class="no">no such API</td></tr>
         </tbody>
       </table></div>
       <p class="note">Every other case gets the same verdict from both engines. <code>bom-utf8-decl-utf16</code> is a small xpact difference from Expat (already known).</p>
@@ -337,7 +338,7 @@ python reports/gobo-xml-2026-11-18/analyze.py</pre>
         <li class="y">Issue <a href="https://github.com/andersoxie/xpact/issues/442">#442</a> created</li>
         <li class="y">W3C runner, W3C output, fuzzing, encodings, libxml2, security, large files</li>
         <li class="y">Speed test</li>
-        <li class="p">Gobo differential: running</li>
+        <li class="y"><a href="README.md#december-verification">December verification</a> covers the W3C rerun and the separate differential comparison.</li>
         <li class="o">⏸ <a href="https://github.com/andersoxie/xpact/issues/293">#293</a> entity depth and the 10 MB limit: paused (by student)</li>
         <li class="y">Report committed to the repo as README.md</li>
       </ul>
