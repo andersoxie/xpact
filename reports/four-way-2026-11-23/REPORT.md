@@ -11,7 +11,7 @@ Tables: [W3C four-way](scripted-run/w3c-four-way.md) · [expat lenient cases](sc
 | Test | xpact (EiffelStudio) | xpact (Gobo) | expat | xpact-core | Gobo XML parser ⁴ |
 |---|---|---|---|---|---|
 | **W3C conformance, profile** (1,974 cases run, same 611 excluded for all) | ✅ **1,974 / 1,974** | ✅ **1,974 / 1,974** | 1,655 (83.8%) | 1,232 (62.4%) + 14 errors | 1,910 (96.8%), 64 failed |
-| **W3C conformance, all 2,585 cases** | ✅ **0 failed, 0 errors** | 🚫 not available ³ | 🚫 not available ³ | 🚫 not available ³ | legacy names 9/309 ❌, XML 1.1 274/274, optional errors 28/28 |
+| **W3C conformance, all 2,585 cases** | ✅ **2,283/2,283 verdicts** · 0 failed, 0 errors · 302/302 no-crash checks | 🚫 not run ³ | 🚫 not run ³ | 🚫 not run ³ | ❌ **1,919/2,283 verdicts** · 364 failed, 0 errors · 302/302 no-crash checks |
 | **Regression** (910 runs: whole, every split point, byte by byte) | ✅ **910 / 910** | 909 / 910 + 10/10 lifecycle ¹ | ✅ **910 / 910** ² | 887 / 910 | 🚫 not run (no trace engine) |
 | **libexpat 2.8.1 unit suite** through xpact's libexpat ABI | ✅ gate passed (361/399, 38 listed expected failures) | 🚫 not run ⁵ | reference | 🚫 not applicable ⁶ | 🚫 not applicable ⁶ |
 | **Speed, same Linux machine** (µs per document, lower is better) | 98.4 | 90.3 | **19.6** | 40.4 | ≈ 4–9× slower than xpact (25–34× on DTD-heavy files) ⁴ |
@@ -20,15 +20,15 @@ Tables: [W3C four-way](scripted-run/w3c-four-way.md) · [expat lenient cases](sc
 
 ¹ The one failure is the **test harness**, not the parser: Gobo's `RAW_FILE.read_stream` refuses an empty file (`is_readable` precondition) before the parser is called.
 ² expat has no equivalent of the 10 lifecycle steps (their inputs live inside the Eiffel harness).
-³ All-cases mode needs an entity checker built against the parser's native DLL; only xpact has one.
-⁴ **Gobo XML parser** = Gobo's own Eiffel parser `XM_EIFFEL_PARSER` (Gobo 26.11), not xpact compiled by Gobo. Numbers come from the earlier committed run [reports/gobo-xml-2026-11-18/](../gobo-xml-2026-11-18/results.md) (commit `d3e4b92`, #442), not from today's script; same W3C profile, speed on a separate per-file workload (see §4.7).
+³ The 23 November script ran the full catalog only for xpact built with EiffelStudio. It ran the 1,974-case profile for xpact built with Gobo, expat and xpact-core.
+⁴ **Gobo XML parser** is Gobo's own `XM_EIFFEL_PARSER` (26.11.14). Its column comes from the [18 November comparison](../gobo-xml-2026-11-18/results.md) (commit `d3e4b92`, #442), including the [full W3C run](../gobo-xml-2026-11-18/w3c/summary.md) and a separate per-file speed test (§4.7).
 ⁵ **Not run with the Gobo build:** these scripts (`run_libexpat_adapter`, `run_large_xml_benchmarks`, `run_eiffel_test_matrix` and the other test-set scripts) only build with EiffelStudio on Windows; the repo has no Gobo build for them. Same source code, so the result is expected to match (suspected, not tested).
 ⁶ **Not applicable:** the libexpat suite calls a libexpat-compatible C interface. Only xpact has one; xpact-core and the Gobo XML parser are Eiffel libraries without it.
 ⁷ **Not run:** `run_large_xml_benchmarks.ps1` measures only xpact's engines; it has no xpact-core option.
 ⁸ **Not applicable:** these are xpact's own unit/integration tests, written against xpact's code; they cannot run on another parser.
 
 **Main findings**
-1. ✅ **xpact is the only parser with zero conformance failures** — in the profile and in all 2,585 cases — and the Gobo build gives exactly the same verdicts.
+1. ✅ **xpact matched all 2,283 required W3C verdicts.** Both builds of xpact agreed on all 1,974 core cases.
 2. **expat** is correct on every regression event stream; its 319 W3C failures are 318 XML 1.0 **5th-edition** names it rejects (it uses 4th-edition rules — confirmed) plus 1 accepted case (`hst-lhs-007`, UTF-8 BOM with an ISO-8859-1 declaration).
 3. **xpact-core** is the least correct (728 W3C failures + 14 errors, 23 regression verdicts) but **≈ 2.4× faster than xpact** (Linux 40.4 vs 98.4 µs/doc; Windows ratio 2.05).
 4. **libexpat C is ≈ 5× faster than xpact**, 2× faster than xpact-core. Gobo-built xpact is ≈ 8% faster than EiffelStudio-built xpact.
@@ -126,13 +126,16 @@ Correction: an earlier manual run showed xpact-core at 89.9 µs/doc on Linux; th
 
 ### 4.7 Gobo's own XML parser (`XM_EIFFEL_PARSER`), from the 18 November run
 
-Source: [reports/gobo-xml-2026-11-18/results.md](../gobo-xml-2026-11-18/results.md) (commit `d3e4b92`, #442). Not re-run today; xpact numbers in this subsection are from that run too.
+The [18 November comparison](../gobo-xml-2026-11-18/results.md) used xpact `dd75cb8` and strict Gobo XML with assertions off. The [W3C command](../gobo-xml-2026-11-18/run_all.sh) passed `gx_engine.exe` as both `--engine` and `--entity-engine` to `scripts/run_w3c_conformance.py --all-cases`. Both parsers ran all 2,585 cases with zero errors and zero skips.
+
+Gobo XML gave [364 wrong verdicts](../gobo-xml-2026-11-18/w3c/results.tsv) in 2,283 scored cases. It accepted 32 malformed core documents, rejected 32 it should have accepted and accepted 300 names disallowed by earlier XML editions. The other 302 cases allowed either verdict and checked for crashes, timeouts and missing verdicts.
 
 | Test | xpact | Gobo XML parser |
 |---|---|---|
-| W3C core profile (project runner, 1,974) | ✅ 1,974 / 0 | 1,910 / 64 |
-| W3C legacy names (309) | ✅ 309 / 0 | 9 / 300 ❌ |
-| W3C optional errors (28) / XML 1.1 (274) | ✅ 28/0 · 274/0 | ✅ 28/0 · 274/0 |
+| W3C core verdicts (project runner) | ✅ 1,974/1,974 | 1,910/1,974 |
+| W3C legacy-name verdicts (editions 1–4) | ✅ 309/309 | ❌ 9/309 |
+| W3C no-crash checks (optional errors · XML 1.1) | ✅ 28/28 · 274/274 | ✅ 28/28 · 274/274 |
+| [W3C core verdicts (AlotOfTests, xpact DLL)](../gobo-xml-2026-11-18/01-w3c-output-comparison/verdicts_all.py) | 1,654/1,974 | 1,910/1,974 |
 | W3C canonical output exact (432) | 375 | 319 |
 | Encodings right (146) | 144 | 142 (+3 not supported) |
 | libxml2 corpus, same verdict + events as Expat (1,417) | 1,295 | 1,055 |
@@ -141,6 +144,8 @@ Source: [reports/gobo-xml-2026-11-18/results.md](../gobo-xml-2026-11-18/results.
 | Crash / timeout on limits | 0 | 4 (billion-laughs, quadratic-blowup timeout; entity-chain-100k exception at 2 GB; deep-nesting-1m timeout) |
 | Speed per document vs xpact | 1× | 3.4–8.6× slower; 25–34× slower on DTD-heavy files |
 | Large file 20 MB | ❌ REJECT (size limit) | ✅ ACCEPT |
+
+The [31 December follow-up](https://github.com/andersoxie/xpact/blob/main/reports/gobo-xml-2026-11-18/README.md#december-verification) reproduced the project runner's W3C verdicts and reports a separate differential test against Expat.
 
 Notes: xpact's 9 "unexpected" limit results there are size limits (huge names/text/attributes, deep nesting) that xpact rejects on purpose; the same size limit shows as the 20 MB REJECT above and matches today's native-ABI failure from 10 MB (§4.6) — link suspected, not confirmed.
 ## 5. Known failures (observed, not fixed)
@@ -152,7 +157,7 @@ Notes: xpact's 9 "unexpected" limit results there are size limits (huge names/te
 - [ ] libexpat suite: 38 expected failures (allocator tests), unchanged.
 
 ## 6. Limitations
-- W3C all-cases ran for xpact only (native-DLL entity checker needed).
+- The [Gobo XML engine](../gobo-xml-2026-11-18/engine/gx_engine.e) ignores `--legacy-names`. The 309 legacy cases compare its default name rules with the XML 1.0 editions 1–4 expectations.
 - expat was driven through `pyexpat` for conformance and regression; C libexpat for speed.
 - One machine, one run per lane; speed medians of 5 runs, no variance study; WSL file I/O adds overhead to the WSL C large-file rows.
 - `run_benchmarks.ps1` and the large-XML script can republish files under `docs/`; the orchestrator keeps those versions in `logs/published-*` and restores the tracked files.
